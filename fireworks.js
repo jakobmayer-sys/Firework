@@ -75,8 +75,14 @@ window.Fireworks = {
     window.GAME_SIM.chaosScore += type === 'firecracker' ? 15 : 50;
     window.GAME_SIM.money += type === 'firecracker' ? 10 : 35;
 
-    document.getElementById('chaos-label').innerText = `Chaos: ${window.GAME_SIM.chaosScore} Pkt`;
-    document.getElementById('money-label').innerText = `Geld: $${window.GAME_SIM.money}`;
+    const chaosLabel = document.getElementById('chaos-label');
+    const moneyLabel = document.getElementById('money-label');
+    if (chaosLabel) chaosLabel.innerText = `Chaos: ${window.GAME_SIM.chaosScore} Pkt`;
+    if (moneyLabel) moneyLabel.innerText = `Geld: $${window.GAME_SIM.money}`;
+
+    if (window.World && window.World.checkExplosion) {
+      window.World.checkExplosion(pos, 8.0);
+    }
 
     const light = new THREE.PointLight(0xff5500, 3, 20);
     light.position.copy(pos);

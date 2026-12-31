@@ -1,0 +1,7 @@
+# Pyro Chaos Story – Game-Studio-Regeln
+- Baue eine reine 3D-Web-App (index.html, style.css, main.js, world.js, player.js, fireworks.js, npcs.js, story.js, audio.js) mit Three.js r128 global über window.THREE.
+- Schreibe immer vollständige Dateien ohne Platzhalter, TODOs oder Auslassungen.
+- Nutze feste globale Schnittstellen: window.GAME_SIM (chapter, money, chaosScore, activeTool, isFlyingPlane), window.World, window.Player, window.Fireworks, window.NPCs, window.Story, window.AudioEngine.
+- Stil & Grafik: Bunter, kantiger Low-Poly-Stil (FlatShading), flüssige 60 FPS auf iPad Safari, ohne externe 3D-Modelle oder Audiodateien.
+- iPad-Touch-Steuerung: Linker Daumen virtueller Lauf-Joystick, rechter Daumen freie Kamera-Drehung, große kontextabhängige Buttons unten rechts (Greifen/Anbinden, In Hand anzünden & Werfen, Platzieren).
+- Aktualisiere nach jeder Aufgabe ARCHITECTURE.md mit allen IDs, Funktionen und globalen Variablen.

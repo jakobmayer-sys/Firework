@@ -109,6 +109,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const dt = clock.getDelta();
 
     window.Player.update(moveInput, camAngle);
+    window.World.update(dt);
 
     // Update Camera position following player
     if (window.Player.mesh) {

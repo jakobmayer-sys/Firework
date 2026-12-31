@@ -2,7 +2,7 @@
 
 ## Globale Schnittstellen & Variablen
 - `window.GAME_SIM`: `{ chapter, money, chaosScore, activeTool, isFlyingPlane }`
-- `window.World`: Szene, Kamera, Renderer, Low-Poly Strand-Pier & Meer.
+- `window.World`: Szene, Kamera, Renderer, Low-Poly Strand-Pier & Meer, zivile zerstörbare Gebäude (Strandhütten, Marktstände, Holzhäuser, Wachtürme) und Physik-Bruchstücke (`init`, `createBuildings`, `buildBuilding`, `checkExplosion`, `destroyBuilding`, `update`, `render`, `buildings`, `debris`).
 - `window.Player`: Third-Person Low-Poly Charakter mit Lauf-Logik & Joystick-Steuerung.
 - `window.Fireworks`: Pyrotechnik-Modul (`init`, `cycleTool`, `updateHUDTool`, `throwItem`, `placeItem`, `explode`, `update`, projectiles & cluster tools).
 - `window.NPCs`: Passanten-Modul (Stub/Init).
