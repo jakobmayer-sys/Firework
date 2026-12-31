@@ -101,6 +101,62 @@ window.World = {
       { size: [3.5, 1.5, 3.5], pos: [0, 7.5, 0], color: 0x2f4f4f }
     ]);
   },
+  loadChapter(chapter) {
+    this.buildings.forEach(b => this.scene.remove(b.group));
+    this.buildings = [];
+    this.debris.forEach(d => this.scene.remove(d.mesh));
+    this.debris = [];
+
+    if (chapter === 1) {
+      this.scene.background = new THREE.Color(0x1a0a2a);
+      this.scene.fog = new THREE.FogExp2(0x1a0a2a, 0.015);
+      this.createBuildings();
+    } else if (chapter === 2) {
+      this.scene.background = new THREE.Color(0x0f2027);
+      this.scene.fog = new THREE.FogExp2(0x0f2027, 0.015);
+      this.buildBuilding('Marktstand Alpha', new THREE.Vector3(-20, 0, -10), [
+        { size: [4, 2.5, 4], pos: [0, 1.2, 0], color: 0xd2b48c },
+        { size: [4.4, 0.5, 4.4], pos: [0, 2.7, 0], color: 0xff6347 }
+      ]);
+      this.buildBuilding('Marktstand Beta', new THREE.Vector3(20, 0, -15), [
+        { size: [3.5, 2.5, 3.5], pos: [0, 1.2, 0], color: 0xdeb887 },
+        { size: [3.9, 0.5, 3.9], pos: [0, 2.7, 0], color: 0x4682b4 }
+      ]);
+      this.buildBuilding('Großer Markt', new THREE.Vector3(0, 0, -35), [
+        { size: [8, 4, 5], pos: [0, 2, 0], color: 0x8b7355 },
+        { size: [8.6, 1, 5.6], pos: [0, 4.5, 0], color: 0xcd5c5c }
+      ]);
+    } else if (chapter === 3) {
+      this.scene.background = new THREE.Color(0x2c1605);
+      this.scene.fog = new THREE.FogExp2(0x2c1605, 0.015);
+      this.buildBuilding('Abriss-Hütte 1', new THREE.Vector3(-15, 0, -20), [
+        { size: [4, 3, 4], pos: [0, 1.5, 0], color: 0x8b5a2b },
+        { size: [4.5, 1.5, 4.5], pos: [0, 3.7, 0], color: 0xa0522d }
+      ]);
+      this.buildBuilding('Abriss-Hütte 2', new THREE.Vector3(25, 0, -25), [
+        { size: [5, 4, 5], pos: [0, 2, 0], color: 0x696969 },
+        { size: [5.5, 1.5, 5.5], pos: [0, 4.7, 0], color: 0x808080 }
+      ]);
+      this.buildBuilding('Industrie-Ruine', new THREE.Vector3(0, 0, -45), [
+        { size: [10, 6, 6], pos: [0, 3, 0], color: 0x555555 }
+      ]);
+    } else if (chapter === 4) {
+      this.scene.background = new THREE.Color(0x0a1128);
+      this.scene.fog = new THREE.FogExp2(0x0a1128, 0.015);
+      this.buildBuilding('Festungs-Tor', new THREE.Vector3(0, 0, -30), [
+        { size: [8, 6, 4], pos: [0, 3, 0], color: 0x414a4c },
+        { size: [9, 2, 5], pos: [0, 7, 0], color: 0x2f4f4f }
+      ]);
+      this.buildBuilding('Festungs-Turm Links', new THREE.Vector3(-25, 0, -40), [
+        { size: [4, 9, 4], pos: [0, 4.5, 0], color: 0x3b444b },
+        { size: [5, 2, 5], pos: [0, 10, 0], color: 0x1f262a }
+      ]);
+      this.buildBuilding('Festungs-Turm Rechts', new THREE.Vector3(25, 0, -40), [
+        { size: [4, 9, 4], pos: [0, 4.5, 0], color: 0x3b444b },
+        { size: [5, 2, 5], pos: [0, 10, 0], color: 0x1f262a }
+      ]);
+    }
+  },
   buildBuilding(name, position, parts) {
     const group = new THREE.Group();
     group.position.copy(position);

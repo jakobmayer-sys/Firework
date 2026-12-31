@@ -423,3 +423,134 @@ QA erfolgreich: {
 [36m[editor][0m {"new_text":"window.NPCs = {\n  scene: null,\n  npcs: [],...
    [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/npcs.js","result":"Edited /workspaces/Firework/npcs.js\n```di...[0m
 [36m[run_commands][0m node test.js; git add -A && git commit -m "Implement Task 4: Passanten & Goat-Simulator-Chaos (npcs.js)"
+   [90m⎿ [0m[2mQA erfolgreich: {   chapter: 1,   money: 100,   chaosScore: 0,   activeTool: ... (+1 more)[0m
+[36m[run_commands][0m git status
+   [90m⎿ [0m[2mOn branch master Your branch is ahead of 'origin/master' by 1 commit.   (use ...[0m
+[36m[submit_and_exit][0m {"summary":"Successfully completed Task 4: Passanten & Go...
+   [90m⎿ [0m[2mSubmission recorded (verified): Successfully completed Task 4: Passanten & Goat-Simulator-Chaos (...[0m
+=== SUCCESS: Task completed and checked off! ===
+=== Pushing changes to git... ===
+To https://github.com/jakobmayer-sys/Firework.git
+   1cbae33..01defd2  master -> master
+=== Waiting 60 seconds before next task... ===
+==================================================
+=== Autopilot: Checking state before new task ===
+==================================================
+QA erfolgreich: {
+  chapter: 1,
+  money: 100,
+  chaosScore: 0,
+  activeTool: 'firecracker',
+  isFlyingPlane: false
+}
+=== Current completed tasks count: 4 ===
+=== Starting Cline task execution (timeout 600s, non-interactive TTY fix)... ===
+[36m[read_files][0m {"files":[{"start_line":null,"end_line":null,"path":"/wor...
+   [90m⎿ [0m[2m1 | - [x] Aufgabe 1: Grundgerüst (index.html, style.css, main.js, world.js, p...[0m
+[36m[run_commands][0m node test.js; git status; ls -la
+   [90m⎿ [0m[2mQA erfolgreich: {   chapter: 1,   money: 100,   chaosScore: 0,   activeTool: ... (+2 more)[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/story.js"},{"path...
+   [90m⎿ [0m[2m1 | window.Story = { 2 |   init() { 3 |     console.log('Story initialized');... (+4 more)[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/index.html"},{"pa...
+   [90m⎿ [0m[2m1 | <!DOCTYPE html>  2 | <html lang="de">  3 | <head>  4 |   <meta charset="U... (+3 more)[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/README.md"}]}
+   [90m⎿ [0m[2m1 | :warning: *NOTE: This tool is no longer under active maintenance.*   2 | ...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/story.js","new_text":"windo...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor input too large: new_te...[0m
+[36m[editor][0m {"old_text":"window.Story = {\n  init() {\n    console.lo...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor input too large: new_te...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/story.js","new_text":"windo...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor input too large: new_te...[0m
+[36m[editor][0m {"old_text":"window.Story = {\n  missions: {\n    1: [\n ...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor input too large: old_te...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/story.js","new_text":"windo...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor input too large: new_te...[0m
+[36m[editor][0m {"new_text":"window.Story = {\n  missions: {\n    1: [{ i...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor input too large: new_te...[0m
+[36m[editor][0m {"new_text":"window.Story = {\n  missions: {\n    1: [{ i...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor operation failed: /work...[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/story.js"}]}
+   [90m⎿ [0m[2m1 | window.Story = { 2 |   init() { 3 |     console.log('Story initialized');...[0m
+[36m[editor][0m {"new_text":"window.Story = {\n  missions: {\n    1: [{ i...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"Edited /workspaces/Firework/story.js\n```...[0m
+[31merror:[0m You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 54.385627906s.
+=== WARNING: No task completed or run failed (Cline exit code: 1). Fail count: 1 / 10 ===
+=== Waiting 60 seconds before retry (backoff safeguard)... ===
+==================================================
+=== Autopilot: Checking state before new task ===
+==================================================
+QA erfolgreich: {
+  chapter: 1,
+  money: 100,
+  chaosScore: 0,
+  activeTool: 'firecracker',
+  isFlyingPlane: false
+}
+=== Current completed tasks count: 4 ===
+=== Starting Cline task execution (timeout 600s, non-interactive TTY fix)... ===
+[36m[read_files][0m {"files":[{"end_line":null,"start_line":null,"path":"/wor...
+   [90m⎿ [0m[2m1 | - [x] Aufgabe 1: Grundgerüst (index.html, style.css, main.js, world.js, p...[0m
+[36m[run_commands][0m git status; ls -la
+   [90m⎿ [0m[2mOn branch master Your branch is up to date with 'origin/master'.  Changes not... (+1 more)[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/story.js"},{"path...
+   [90m⎿ [0m[2m1 | window.Story = {   2 |   missions: {   3 |     1: [{ id: 'm1', title: 'St... (+1 more)[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/world.js"}]}
+   [90m⎿ [0m[2m1 | window.World = {   2 |   scene: null,   3 |   renderer: null,   4 |   cam...[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/ARCHITECTURE.md"}...
+   [90m⎿ [0m[2m1 | # ARCHITECTURE.md - Pyro Chaos Story  2 |   3 | ## Globale Schnittstellen... (+1 more)[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/.clinerules"}]}
+   [90m⎿ [0m[2m1 | # Pyro Chaos Story – Game-Studio-Regeln 2 | - Baue eine reine 3D-Web-App ...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/world.js","old_text":"windo...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/world.js","result":"","error":"Editor input too large: old_te...[0m
+[36m[read_files][0m {"files":[{"start_line":78,"end_line":135,"path":"/worksp...
+   [90m⎿ [0m[2m78 |     this.scene.add(pierGroup);  79 |   80 |     this.buildings = [];  81...[0m
+[36m[editor][0m {"new_text":"  createBuildings() {\n    this.buildBuildin...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/world.js","result":"Edited /workspaces/Firework/world.js\n```...[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/story.js"}]}
+   [90m⎿ [0m[2m1 | window.Story = {   2 |   missions: {   3 |     1: [{ id: 'm1', title: 'St...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/story.js","new_text":"windo...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"","error":"Editor input too large: new_te...[0m
+[36m[editor][0m {"new_text":"window.Story = {\n  missions: {\n    1: [\n ...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"Edited /workspaces/Firework/story.js\n```...[0m
+[36m[read_files][0m {"files":[{"end_line":150,"start_line":40,"path":"/worksp...
+   [90m⎿ [0m[2m40 |       <div style="display:flex;justify-content:space-between;">  41 |   ...[0m
+[36m[editor][0m {"old_text":"  startPlaneTravel() {\n    window.GAME_SIM....
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/story.js","result":"Edited /workspaces/Firework/story.js\n```...[0m
+[31merror:[0m You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.
+Please retry in 49.232527655s.
+=== WARNING: No task completed or run failed (Cline exit code: 1). Fail count: 2 / 10 ===
+=== Waiting 60 seconds before retry (backoff safeguard)... ===
+==================================================
+=== Autopilot: Checking state before new task ===
+==================================================
+QA erfolgreich: {
+  chapter: 1,
+  money: 100,
+  chaosScore: 0,
+  activeTool: 'firecracker',
+  isFlyingPlane: false
+}
+=== Current completed tasks count: 4 ===
+=== Starting Cline task execution (timeout 600s, non-interactive TTY fix)... ===
+[36m[read_files][0m {"files":[{"start_line":null,"path":"/workspaces/Firework...
+   [90m⎿ [0m[2m1 | - [x] Aufgabe 1: Grundgerüst (index.html, style.css, main.js, world.js, p... (+1 more)[0m
+[36m[run_commands][0m node test.js; git status
+   [90m⎿ [0m[2mQA erfolgreich: {   chapter: 1,   money: 100,   chaosScore: 0,   activeTool: ... (+1 more)[0m
+[36m[run_commands][0m git diff
+   [90m⎿ [0m[2mdiff --git a/autopilot.log b/autopilot.log index 1e1b7fb..ad046e8 100644 --- ...[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/story.js"},{"path...
+   [90m⎿ [0m[2m1 | window.Story = {   2 |   missions: {   3 |     1: [   4 |       { id: 'm1... (+2 more)[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/audio.js"},{"path...
+   [90m⎿ [0m[2m1 | window.AudioEngine = {  2 |   ctx: null,  3 |   init() {  4 |     try {  ... (+2 more)[0m
+[36m[run_commands][0m node test.js
+   [90m⎿ [0m[2mQA erfolgreich: {   chapter: 1,   money: 100,   chaosScore: 0,   activeTool: ...[0m
+[36m[run_commands][0m git status
+   [90m⎿ [0m[2mOn branch master Your branch is up to date with 'origin/master'.  Changes not...[0m
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/TASKS.md"}]}
+   [90m⎿ [0m[2m1 | - [x] Aufgabe 1: Grundgerüst (index.html, style.css, main.js, world.js, p...[0m
+[36m[editor][0m {"old_text":"- [ ] Aufgabe 5: Story-Kampagne, Nebenmissio...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/TASKS.md","result":"Edited /workspaces/Firework/TASKS.md\n```...[0m
+[36m[run_commands][0m node test.js; git add -A && git commit -m "Implement Task 5: Story-Kampagne, Nebenmissionen & Flugzeug-Reise (story.j...
