@@ -1,20 +1,32 @@
-# Architektur-Spezifikation: Pyro-Kurier & Hafenfest
+# ARCHITECTURE.md - Pyro Chaos Story
 
-## 1. Globale Schnittstellen (window.*)
-- `window.GAME_SIM`: `{ chapter: 1, money: 250, chaosScore: 0, applause: 50, activeSlot: 0, isFlyingPlane: false, showCamActive: false, inventory: [Infinity, 10, 5, 3, 2, Infinity] }`
-  * Slots: `0` = China-Böller, `1` = Standard-Rakete, `2` = 3er-Cluster-Rakete, `3` = Gold-Vulkan, `4` = Mega-Abriss-Fass, `5` = Raketen-Gurt.
-- `window.World`: `{ init(scene), loadChapter(chapterNum), clearWorld(), update(dt), getGroundHeight(x, z), isWater(x, z), getDestructibles(), getMissionTargetPos(), startPlaneSequence(nextChapter, onComplete) }`
-- `window.Player`: `{ init(scene), update(dt, input), getPosition(), getRotationY(), setVisible(bool), setPosition(x, y, z), triggerDive(), triggerTumble(impulseVec), holdItemMesh(slotIndex), getHeldWorldPos() }`
-- `window.Fireworks`: `{ init(scene), update(dt), throwFirecracker(origin, dir), placeAndIgnite(slotIndex, pos, targetNpc), bundleRockets(), getActiveExplosions() }`
-- `window.NPCs`: `{ init(scene, count), update(dt), getNearestNPC(pos, maxDist), attachRocketToNPC(npc, rocketObj), reactToExplosion(pos, radius, isHarmful) }`
-- `window.Story`: `{ init(), getCurrentMission(), onAction(eventType, amount), claimReward(), buyUpgrade(upgradeId), openModal(), closeModal() }`
-- `window.AudioEngine`: `{ init(), playFuse(), playCrack(), playWhistle(), playBoom(size), playApplause(), playBoo(), playSplash(), playCrash() }`
+## Globale Schnittstellen & Variablen
+- `window.GAME_SIM`: `{ chapter, money, chaosScore, activeTool, isFlyingPlane }` - Globaler Spielsimulationszustand.
+- `window.World`: Szene, Kamera, Renderer, Low-Poly Strand-Pier & Meer, zivile zerstörbare Gebäude (Strandhütten, Marktstände, Holzhäuser, Wachtürme) und Physik-Bruchstücke (`init`, `createBuildings`, `buildBuilding`, `loadChapter`, `checkExplosion`, `destroyBuilding`, `update`, `render`, `onWindowResize`, `buildings`, `debris`, `triggerCameraShake`, `updateCameraShake`).
+- `window.Player`: Third-Person Low-Poly Charakter mit Lauf-Logik & Joystick-Steuerung (`init`, `update`, `mesh`, `position`, `rotation`, `speed`).
+- `window.Fireworks`: Pyrotechnik-Modul (`init`, `cycleTool`, `updateHUDTool`, `throwItem`, `placeItem`, `explode`, `update`, `projectiles`, `explosions`, `tools`, `toolNames`).
+- `window.NPCs`: Passanten-Modul mit Panik-KI, Greif-Mechanik, Seil-Gurt & Rucksack-Raketen (`init`, `createNPC`, `tryAttachRocket`, `triggerPanic`, `update`, `npcs`).
+- `window.Story`: Story-Kampagnen-Modul, Missionen, Shop, Flugzeug-Reise (`init`, `openModal`, `closeModal`, `claim`, `buy`, `banner`, `startPlaneTravel`, `update`, `missions`, `shopItems`).
+- `window.AudioEngine`: Prozedurales Web-Audio-System (`init`, `ensureContext`, `playFuse`, `playExplosion`, `playLaunch`, `playCollapse`, `playPlane`, `ctx`).
 
-## 2. Feste HTML-IDs (index.html)
-- Canvas-Container: `#game-canvas`
-- Klemmbrett-HUD oben links: `#hud-clipboard`, `#hud-chapter`, `#hud-money`, `#hud-chaos`, `#hud-applause-fill`, `#hud-mission-title`, `#hud-mission-progress`, `#btn-open-missions`, `#btn-settings`
-- Richtungs-Pfeil & Floating-Popups: `#target-arrow`, `#floating-popups`
-- Pyro-Glas-Leiste unten mittig: `#pyro-bar` mit 6 Kapseln `#slot-0` bis `#slot-5` + `#btn-bundle`
-- Touch-Steuerung: `#joystick-zone`, `#joystick-knob`, `#camera-zone`
-- Kontext-Buttons unten rechts: `#btn-action-primary` (Text wechselt je nach Slot!), `#btn-action-bind` (nur bei Raketen sichtbar), `#btn-jump`, `#btn-showcam`
-- Modals: `#modal-missions` (mit `#mission-list`, `#shop-list`, `#btn-claim-mission`, `#btn-fly-next`, `#btn-close-missions`), `#modal-settings`
+## DOM Elemente & IDs
+- `#game-container`: Hauptcontainer für Three.js Canvas.
+- `#hud`: Spiel-HUD (Kapitel, Geld, Chaos-Score).
+- `#hud-stats`: Statistik-Container im HUD.
+- `#chapter-label`: Kapitel Anzeige im HUD.
+- `#money-label`: Geld Anzeige im HUD.
+- `#chaos-label`: Chaos-Score Anzeige im HUD.
+- `#tool-label`: Aktives Werkzeug Anzeige im HUD.
+- `#touch-overlay`: Touch-Steuerungs-Overlay für mobile Geräte.
+- `#joystick-zone`, `#joystick-base`, `#joystick-stick`: Virtueller Touch-Joystick links für Charakterbewegung.
+- `#camera-zone`: Touch-Bereich für freie Kamera-Drehung rechts.
+- `#action-buttons`, `#btn-grab`, `#btn-throw`, `#btn-place`: Kontextabhängige Aktions-Buttons unten rechts (Greifen/Anbinden, In Hand anzünden & Werfen, Platzieren).
+- `#btn-mission-board`: Missions-Board Button im HUD zum Öffnen der Kampagne & des Shops.
+- `#story-modal`: Missions- & Shop-Modal-Dialog.
+- `#mission-list`: Missionsliste Container im Modal.
+- `#shop-list`: Shopliste Container im Modal.
+- `#btn-close-story`: Schließen-Button im Modal.
+- `#btn-travel-plane`: Flugzeug-Reise-Button im Modal für Kapitelwechsel.
+- `#completion-banner`: Erfolgs- und Benachrichtigungsbanner für Missionen und Shop.
+
+

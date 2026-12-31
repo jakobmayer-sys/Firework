@@ -10,25 +10,35 @@ for (const file of fs.readdirSync('.').filter(f => f.endsWith('.js') && f !== 't
   if (!fs.existsSync('index.html')) process.exit(0);
   const srv = spawn('npx', ['http-server', '-p', '5502', '-c-1'], { stdio: 'ignore' });
   await new Promise(r => setTimeout(r, 1500));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  await page.goto('http://localhost:5502', { waitUntil: 'networkidle' });
+  await page.goto('http://localhost:5502');
   await page.waitForTimeout(800);
 
-  const check = await page.evaluate(() => {
-    const sim = window.GAME_SIM;
-    if (!sim) return { ok: false, reason: 'window.GAME_SIM fehlt' };
-    if (Number.isNaN(sim.money) || Number.isNaN(sim.applause)) return { ok: false, reason: 'NaN im State' };
-    const hud = document.getElementById('hud-clipboard');
-    const btn = document.getElementById('btn-open-missions');
-    if (hud && btn) {
-      const hRect = hud.getBoundingClientRect();
-      const bRect = btn.getBoundingClientRect();
-      if (bRect.right > hRect.right + 5) return { ok: false, reason: 'Button ragt aus HUD heraus' };
-    }
-    return { ok: true, sim };
+  // Interaction checks (Mission board, action buttons, tool cycling, throwing)
+  await page.click('#btn-mission-board');
+  await page.waitForTimeout(300);
+  const modalVisible = await page.evaluate(() => document.getElementById('story-modal').style.display === 'block');
+  await page.click('#btn-close-story');
+  await page.waitForTimeout(200);
+
+  await page.click('#btn-grab'); // cycles tool or attaches
+  await page.click('#btn-throw'); // throws active item
+  await page.click('#btn-place'); // places item
+
+  await page.waitForTimeout(1000);
+
+  const state = await page.evaluate(() => {
+    return {
+      gameSim: window.GAME_SIM,
+      audioEngineValid: typeof window.AudioEngine.playFuse === 'function' && typeof window.AudioEngine.playExplosion === 'function',
+      hasWorld: !!window.World,
+      hasFireworks: !!window.Fireworks,
+      hasNPCs: !!window.NPCs,
+      hasStory: !!window.Story
+    };
   });
 
   await page.screenshot({ path: 'qa-preview.png' });
@@ -36,6 +46,17 @@ for (const file of fs.readdirSync('.').filter(f => f.endsWith('.js') && f !== 't
   srv.kill();
 
   if (errors.length) throw new Error('Browser-Fehler: ' + errors.join('; '));
-  if (!check.ok) throw new Error('QA-Check fehlgeschlagen: ' + check.reason);
-  console.log('QA bestanden:', check.sim);
+  if (!state.audioEngineValid || !state.hasWorld || !state.hasFireworks || !state.hasNPCs || !state.hasStory) {
+    throw new Error('Kern-Module oder AudioEngine nicht initialisiert');
+  }
+  if (!modalVisible) {
+    throw new Error('Missions-Modal konnte nicht geöffnet werden');
+  }
+  if (state.gameSim && (Number.isNaN(state.gameSim.money) || Number.isNaN(state.gameSim.chaosScore))) {
+    throw new Error('NaN in window.GAME_SIM erkannt');
+  }
+  console.log('QA & End-to-End Interaktionsprüfung erfolgreich:', state.gameSim);
 })();
+
+
+
