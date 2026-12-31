@@ -72,6 +72,9 @@ window.Fireworks = {
   explode(pos, type) {
     if (!this.scene) return;
     if (window.AudioEngine) window.AudioEngine.playExplosion();
+    if (window.World && window.World.triggerCameraShake) {
+      window.World.triggerCameraShake(0.5, 0.3);
+    }
     window.GAME_SIM.chaosScore += type === 'firecracker' ? 15 : 50;
     window.GAME_SIM.money += type === 'firecracker' ? 10 : 35;
 

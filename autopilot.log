@@ -554,3 +554,76 @@ QA erfolgreich: {
 [36m[editor][0m {"old_text":"- [ ] Aufgabe 5: Story-Kampagne, Nebenmissio...
    [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/TASKS.md","result":"Edited /workspaces/Firework/TASKS.md\n```...[0m
 [36m[run_commands][0m node test.js; git add -A && git commit -m "Implement Task 5: Story-Kampagne, Nebenmissionen & Flugzeug-Reise (story.j...
+   [90m⎿ [0m[2mQA erfolgreich: {   chapter: 1,   money: 100,   chaosScore: 0,   activeTool: ... (+1 more)[0m
+[36m[submit_and_exit][0m {"summary":"Successfully completed Task 5: Story-Kampagne...
+   [90m⎿ [0m[2mSubmission recorded (verified): Successfully completed Task 5: Story-Kampagne, Nebenmissionen & F...[0m
+=== SUCCESS: Task completed and checked off! ===
+=== Pushing changes to git... ===
+To https://github.com/jakobmayer-sys/Firework.git
+   01defd2..18cd1db  master -> master
+=== Waiting 60 seconds before next task... ===
+==================================================
+=== Autopilot: Checking state before new task ===
+==================================================
+QA erfolgreich: {
+  chapter: 1,
+  money: 100,
+  chaosScore: 0,
+  activeTool: 'firecracker',
+  isFlyingPlane: false
+}
+=== Current completed tasks count: 5 ===
+=== Starting Cline task execution (timeout 600s, non-interactive TTY fix)... ===
+[36m[read_files][0m {"files":[{"path":"/workspaces/Firework/TASKS.md","start_...
+   [90m⎿ [0m[2m1 | - [x] Aufgabe 1: Grundgerüst (index.html, style.css, main.js, world.js, p...[0m
+[36m[run_commands][0m git status; node test.js
+   [90m⎿ [0m[2mOn branch master Your branch is up to date with 'origin/master'.  Changes not... (+1 more)[0m
+[36m[read_files][0m {"files":["/workspaces/Firework/test.js","/workspaces/Fir...
+   [90m⎿ [0m[2m1 | const { chromium } = require('playwright');  2 | const { execSync, spawn ... (+5 more)[0m
+[36m[read_files][0m {"files":["/workspaces/Firework/npcs.js","/workspaces/Fir...
+   [90m⎿ [0m[2m1 | window.NPCs = {   2 |   scene: null,   3 |   npcs: [],   4 |   init(scene... (+2 more)[0m
+[36m[editor][0m {"path":"/workspaces/Firework/audio.js","new_text":"windo...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/audio.js","result":"Edited /workspaces/Firework/audio.js\n```...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/world.js","old_text":"    t...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/world.js","result":"Edited /workspaces/Firework/world.js\n```...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/fireworks.js","new_text":" ...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/fireworks.js","result":"Edited /workspaces/Firework/fireworks...[0m
+[36m[editor][0m {"old_text":"  update(dt) {\n    for (let i = this.debris...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/world.js","result":"Edited /workspaces/Firework/world.js\n```...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/test.js","new_text":"const ...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/test.js","result":"Edited /workspaces/Firework/test.js\n```di...[0m
+[36m[editor][0m {"new_text":"# ARCHITECTURE.md - Pyro Chaos Story\n\n## G...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/ARCHITECTURE.md","result":"Edited /workspaces/Firework/ARCHIT...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/TASKS.md","old_text":"- [ ]...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/TASKS.md","result":"Edited /workspaces/Firework/TASKS.md\n```...[0m
+[36m[run_commands][0m node test.js; git add .; git commit -m "Aufgabe 6 abgeschlossen: Prozedurales Web-Audio-System, Kamera-Wackeln, ACESF...
+   [90m⎿ [0m[2m[Command exited with code 128]  [stderr] fatal: Unable to create '/workspaces...[0m
+[36m[run_commands][0m rm -f .git/index.lock; git status; node test.js
+   [90m⎿ [0m[2mOn branch master Your branch is up to date with 'origin/master'.  Changes to ...[0m
+[36m[run_commands][0m pkill -f http-server; node --check test.js
+   [90m⎿ [0m[32mok[0m
+[36m[run_commands][0m node test.js
+   [90m⎿ [0m[32mok[0m
+[36m[editor][0m {"old_text":"  const browser = await chromium.launch();",...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/test.js","result":"Edited /workspaces/Firework/test.js\n```di...[0m
+[36m[run_commands][0m node test.js
+   [90m⎿ [0m[32mok[0m
+[36m[editor][0m {"old_text":"  await page.goto('http://localhost:5502', {...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/test.js","result":"Edited /workspaces/Firework/test.js\n```di...[0m
+[36m[run_commands][0m node test.js
+   [90m⎿ [0m[32mok[0m
+[36m[run_commands][0m node test.js
+   [90m⎿ [0m[32mok[0m
+[36m[editor][0m {"new_text":"const { chromium } = require('playwright');\...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/test.js","result":"Edited /workspaces/Firework/test.js\n```di...[0m
+[36m[run_commands][0m node test.js
+   [90m⎿ [0m[32mok[0m
+[36m[editor][0m {"new_text":"  const srv = spawn('npx', ['http-server', '...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/test.js","result":"Edited /workspaces/Firework/test.js\n```di...[0m
+[36m[run_commands][0m node test.js
+   [90m⎿ [0m[32mok[0m
+[36m[read_files][0m {"files":["/workspaces/Firework/index.html"]}
+   [90m⎿ [0m[2m1 | <!DOCTYPE html>  2 | <html lang="de">  3 | <head>  4 |   <meta charset="U...[0m
+[36m[editor][0m {"path":"/workspaces/Firework/test.js","old_text":"const ...
+   [90m⎿ [0m[2m{"query":"edit:/workspaces/Firework/test.js","result":"Edited /workspaces/Firework/test.js\n```di...[0m
+[36m[run_commands][0m node test.js; git add .; git commit -m "Aufgabe 6 abgeschlossen: Prozedurales Web-Audio-System, Kamera-Wackeln, ACESF...

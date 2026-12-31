@@ -79,9 +79,27 @@ window.World = {
 
     this.buildings = [];
     this.debris = [];
+    this.shakeIntensity = 0;
+    this.shakeDuration = 0;
     this.createBuildings();
 
     window.addEventListener('resize', () => this.onWindowResize());
+  },
+  triggerCameraShake(intensity = 0.4, duration = 0.3) {
+    this.shakeIntensity = intensity;
+    this.shakeDuration = duration;
+  },
+  updateCameraShake(dt) {
+    if (this.shakeDuration > 0) {
+      this.shakeDuration -= dt;
+      const offsetX = (Math.random() - 0.5) * this.shakeIntensity;
+      const offsetY = (Math.random() - 0.5) * this.shakeIntensity;
+      const offsetZ = (Math.random() - 0.5) * this.shakeIntensity;
+      this.camera.position.add(new THREE.Vector3(offsetX, offsetY, offsetZ));
+      if (this.shakeDuration <= 0) {
+        this.shakeIntensity = 0;
+      }
+    }
   },
   createBuildings() {
     this.buildBuilding('Beach Hut', new THREE.Vector3(-30, 0, -20), [
@@ -232,6 +250,7 @@ window.World = {
     });
   },
   update(dt) {
+    this.updateCameraShake(dt);
     for (let i = this.debris.length - 1; i >= 0; i--) {
       const d = this.debris[i];
       d.life -= dt;
