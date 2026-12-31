@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Pyro Chaos Story - Strand Pier</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+  
+  <!-- HUD -->
+  <div id="hud">
+    <div id="hud-stats">
+      <span id="chapter-label">Kapitel: 1 (Strand-Pier)</span>
+      <span id="money-label">Geld: $100</span>
+      <span id="chaos-label">Chaos: 0 Pkt</span>
+    </div>
+  </div>
+
+  <!-- Touch Controls Overlay -->
+  <div id="touch-overlay">
+    <div id="joystick-zone" class="control-zone">
+      <div id="joystick-base">
+        <div id="joystick-stick"></div>
+      </div>
+    </div>
+    <div id="camera-zone" class="control-zone"></div>
+    
+    <!-- Action Buttons Bottom Right -->
+    <div id="action-buttons">
+      <button id="btn-grab" class="action-btn">Greifen / Anbinden</button>
+      <button id="btn-throw" class="action-btn">Anzünden & Werfen</button>
+      <button id="btn-place" class="action-btn">Platzieren</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="audio.js"></script>
+  <script src="story.js"></script>
+  <script src="npcs.js"></script>
+  <script src="fireworks.js"></script>
+  <script src="world.js"></script>
+  <script src="player.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
