@@ -86,14 +86,19 @@ window.addEventListener('DOMContentLoaded', () => {
   // Action buttons
   document.getElementById('btn-grab').addEventListener('click', () => {
     console.log('Action: Greifen / Anbinden');
+    window.Fireworks.cycleTool();
   });
   document.getElementById('btn-throw').addEventListener('click', () => {
     console.log('Action: In Hand anzünden & Werfen');
-    window.GAME_SIM.chaosScore += 10;
-    document.getElementById('chaos-label').innerText = `Chaos: ${window.GAME_SIM.chaosScore} Pkt`;
+    if (window.Player && window.Player.position) {
+      window.Fireworks.throwItem(window.Player.position, camAngle);
+    }
   });
   document.getElementById('btn-place').addEventListener('click', () => {
     console.log('Action: Platzieren');
+    if (window.Player && window.Player.position) {
+      window.Fireworks.placeItem(window.Player.position, camAngle);
+    }
   });
 
   // Main Render Loop
