@@ -52,7 +52,7 @@ window.Story = {
     const boardBtn = document.createElement('button');
     boardBtn.id = 'btn-mission-board';
     boardBtn.innerText = '📋 Missionen';
-    boardBtn.style.cssText = 'position:absolute;top:15px;right:15px;z-index:10;background:#ff5500;color:#fff;border:2px solid #fff;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;';
+    boardBtn.style.cssText = 'position:absolute;top:15px;right:15px;z-index:10;background:#ff5500;color:#fff;border:2px solid #fff;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;pointer-events:auto;';
     document.getElementById('hud').appendChild(boardBtn);
 
     boardBtn.addEventListener('click', () => this.openModal());
