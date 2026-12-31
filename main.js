@@ -86,7 +86,10 @@ window.addEventListener('DOMContentLoaded', () => {
   // Action buttons
   document.getElementById('btn-grab').addEventListener('click', () => {
     console.log('Action: Greifen / Anbinden');
-    window.Fireworks.cycleTool();
+    const attached = window.NPCs.tryAttachRocket(window.Player.position, window.GAME_SIM.activeTool);
+    if (!attached) {
+      window.Fireworks.cycleTool();
+    }
   });
   document.getElementById('btn-throw').addEventListener('click', () => {
     console.log('Action: In Hand anzünden & Werfen');

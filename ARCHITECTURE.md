@@ -5,7 +5,7 @@
 - `window.World`: Szene, Kamera, Renderer, Low-Poly Strand-Pier & Meer, zivile zerstörbare Gebäude (Strandhütten, Marktstände, Holzhäuser, Wachtürme) und Physik-Bruchstücke (`init`, `createBuildings`, `buildBuilding`, `checkExplosion`, `destroyBuilding`, `update`, `render`, `buildings`, `debris`).
 - `window.Player`: Third-Person Low-Poly Charakter mit Lauf-Logik & Joystick-Steuerung.
 - `window.Fireworks`: Pyrotechnik-Modul (`init`, `cycleTool`, `updateHUDTool`, `throwItem`, `placeItem`, `explode`, `update`, projectiles & cluster tools).
-- `window.NPCs`: Passanten-Modul (Stub/Init).
+- `window.NPCs`: Passanten-Modul mit Panik-KI, Greif-Mechanik, Seil-Gurt & Rucksack-Raketen (`init`, `createNPC`, `tryAttachRocket`, `triggerPanic`, `update`, `npcs`).
 - `window.Story`: Story-Kampagnen-Modul (Stub/Init).
 - `window.AudioEngine`: Web-Audio-System (`init`, `ensureContext`, `playFuse`, `playExplosion`, `playLaunch`, `playCollapse`, `playPlane`).
 

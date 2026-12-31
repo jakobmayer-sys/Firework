@@ -83,6 +83,9 @@ window.Fireworks = {
     if (window.World && window.World.checkExplosion) {
       window.World.checkExplosion(pos, 8.0);
     }
+    if (window.NPCs && window.NPCs.triggerPanic) {
+      window.NPCs.triggerPanic(pos, 10.0);
+    }
 
     const light = new THREE.PointLight(0xff5500, 3, 20);
     light.position.copy(pos);
