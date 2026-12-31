@@ -1,7 +1,15 @@
-# Pyro Chaos Story – Game-Studio-Regeln
-- Baue eine reine 3D-Web-App (index.html, style.css, main.js, world.js, player.js, fireworks.js, npcs.js, story.js, audio.js) mit Three.js r128 global über window.THREE.
-- Schreibe immer vollständige Dateien ohne Platzhalter, TODOs oder Auslassungen.
-- Nutze feste globale Schnittstellen: window.GAME_SIM (chapter, money, chaosScore, activeTool, isFlyingPlane), window.World, window.Player, window.Fireworks, window.NPCs, window.Story, window.AudioEngine.
-- Stil & Grafik: Bunter, kantiger Low-Poly-Stil (FlatShading), flüssige 60 FPS auf iPad Safari, ohne externe 3D-Modelle oder Audiodateien.
-- iPad-Touch-Steuerung: Linker Daumen virtueller Lauf-Joystick, rechter Daumen freie Kamera-Drehung, große kontextabhängige Buttons unten rechts (Greifen/Anbinden, In Hand anzünden & Werfen, Platzieren).
-- Aktualisiere nach jeder Aufgabe ARCHITECTURE.md mit allen IDs, Funktionen und globalen Variablen.
+# Strikte Entwicklungs- & Anti-Bug-Regeln
+- Schreibe IMMER vollständige Dateien ohne Platzhalter, Kommentare wie "// restlicher Code" oder Auslassungen.
+- Nutze Three.js r128 global über `window.THREE` (einbinden via CDN `https://cloudflare.com` in `index.html`).
+- KEINE BAUKLOTZ-FIGUREN: Alle Figuren (Spieler & NPCs) bestehen aus runden Geometrien (`SphereGeometry`, `CylinderGeometry`, `TorusGeometry`, `ConeGeometry`) mit `flatShading: false`: runder Kopf mit Pyro-Schutzbrille (Goggles), geformter Torso mit Leuchtstreifen-Weste, sichtbarer zylindrischer Raketen-Rucksack beim Spieler sowie schwingende Arme & Beine.
+- EXAKTE KAMERA- & JOYSTICK-MATHEMATIK:
+  * Kamera-Winkel: `camYaw` (horizontal 0..2π) und `camPitch` (vertikal von `0.15` Bodenblick bis `1.35` steil nach oben in den Himmel!).
+  * Touch-Bewegung (NICHT SPIEGELVERKEHRT): Wenn Joystick `joyX` (+1 = rechts, -1 = links) und `joyY` (+1 = vorwärts/oben, -1 = rückwärts/unten) liefert, berechne:
+    `forward = new THREE.Vector3(-Math.sin(camYaw), 0, -Math.cos(camYaw))`
+    `right = new THREE.Vector3(Math.cos(camYaw), 0, -Math.sin(camYaw))`
+    `moveDir = forward.multiplyScalar(joyY).add(right.multiplyScalar(joyX))`
+    So läuft der Charakter bei Joystick-Rechts IMMER nach rechts auf dem Bildschirm!
+- WASSER & SCHWIMMEN: Bei `World.isWater(x, z) === true` sinkt die Figur auf `y = -0.6` (Brusthöhe), erzeugt wachsende weiße Torus-Wasserringe und bewegt Arme/Beine im Kraul-Rhythmus. An gelben Hafenleitern klettert sie sofort zurück auf `y = 0`.
+- WELT-RESET: `World.loadChapter(n)` MUSS zuerst `World.clearWorld()` aufrufen und alle alten Meshes/Geometrien/Materialien der vorherigen Szene restlos entfernen, damit sich Orte niemals überlagern.
+- KEIN MISSION-AUTO-ABSCHLUSS: `Story.onAction(type, val)` erhöht `progress` nur bei echten Ereignissen. Der Button `#btn-claim-mission` bleibt `disabled`, solange `progress < target`.
+- UI-ÜBERLAPPUNGS-VERBOT: Im `#hud-clipboard` stehen alle Zeilen (`Kapitel`, `Geld`, `Chaos`, `Applaus`, `Auftrag`, `Buttons`) untereinander in einem vertikalen Flex-Container (`display: flex; flex-direction: column; gap: 6px;`), niemals `position: absolute` auf Buttons innerhalb des HUDs!
