@@ -67,10 +67,10 @@ while grep -qF -- "- [ ]" "$PROJ_DIR/TASKS.md"; do
     sleep 65
   else
     FAIL_COUNT=$((FAIL_COUNT + 1))
-    echo "=== WARNING: Kein Task abgeschlossen (Exit: $cline_exit). Fehler: $FAIL_COUNT / 10 ==="
+    echo "=== WARNING: Kein Task abgeschlossen (Exit: $cline_exit). Fehler: $FAIL_COUNT / 30 ==="
 
-    if [ "$FAIL_COUNT" -ge 10 ]; then
-      echo "=== ERROR: 10 Fehlversuche in Folge. Stoppe Autopilot. ==="
+    if [ "$FAIL_COUNT" -ge 30 ]; then
+      echo "=== ERROR: 30 Fehlversuche in Folge. Stoppe Autopilot. ==="
       exit 1
     fi
 
