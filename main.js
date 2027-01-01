@@ -73,6 +73,13 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const btnBundle = document.getElementById('btn-bundle');
+  if (btnBundle) {
+    btnBundle.addEventListener('click', () => {
+      if (window.Fireworks && window.Fireworks.bundleItems) window.Fireworks.bundleItems();
+    });
+  }
+
   // Pyro slots click
   document.querySelectorAll('.pyro-slot').forEach((slot, idx) => {
     slot.addEventListener('click', () => {
