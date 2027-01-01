@@ -37,6 +37,7 @@ window.Fireworks = {
     if (this.inventory[1] >= 3) {
       this.inventory[1] -= 3; this.inventory[2] += 1;
       this.updateInventoryDisplay(); this.showPopup('+1 Cluster gebündelt!');
+      if (window.AudioEngine && window.AudioEngine.playFuse) window.AudioEngine.playFuse();
     } else { this.showPopup('Nicht genug Raketen!'); }
   },
   showPopup(msg) {
