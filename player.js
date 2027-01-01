@@ -20,14 +20,14 @@ window.Player = {
     goggle.position.set(0, 1.35, 0.25); this.mesh.add(goggle);
 
     const pack = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.8, 0.35), mat(0x444444));
-    pack.position.set(0, 0.6, -0.35); this.mesh.add(pack);
+    gpack.position.set(0, 0.6, -0.35); this.mesh.add(pack);
     for(let i = -1; i <= 1; i++) {
       const rkt = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.6, 6), mat(0xd9381e));
       rkt.position.set(i * 0.2, 1.1, -0.35); this.mesh.add(rkt);
     }
 
     const mkArm = (x) => {
-      const g = new THREE.Group(); g.position.set(x, 0.8, 0);
+      const g = new THREE.Group(); g.position.set(x, 0.4, 0);
       const arm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.7, 0.25), mat(0xff6600));
       arm.position.y = -0.3; g.add(arm);
       if (x > 0) {
@@ -39,13 +39,16 @@ window.Player = {
     this.leftArm = mkArm(-0.55); this.rightArm = mkArm(0.55);
 
     const mkLeg = (x) => {
-      const g = new THREE.Group(); g.position.set(x, 0, 0);
+      const g = new THREE.Group(); g.position.set(x, 0.4, 0);
       const leg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), mat(0x224466, 0.7));
       leg.position.y = -0.4; g.add(leg); this.mesh.add(g); return g;
     };
     mkLeg(-0.22); mkLeg(0.22);
 
     scene.add(this.mesh);
+    // Reset position to avoid offset
+    this.mesh.position.set(0, 0, 0);
+    this.mesh.position.y = 0;
     this.initControls();
   },
   initControls() {

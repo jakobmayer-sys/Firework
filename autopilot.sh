@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+git add -A && git commit -m "Auto-Backup vor Task" >/dev/null 2>&1 || true
 set -Euo pipefail
 
 LOCK_FILE="/tmp/autopilot.lock"
