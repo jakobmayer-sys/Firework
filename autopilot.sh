@@ -1,82 +1,93 @@
 #!/usr/bin/env bash
-git add -A && git commit -m "Auto-Backup vor Task" >/dev/null 2>&1 || true
 set -Euo pipefail
 
-LOCK_FILE="/tmp/autopilot.lock"
+ROOT_DIR="/workspaces/Firework"
+ACTIVE_FILE="$ROOT_DIR/.active_project"
+LCK_FILE="/tmp/autopilot.lock"
 
-# Double-start protection & cleanup on exit
-if [ -e "$LOCK_FILE" ]; then
-    echo "=== ERROR: Autopilot is already running (Lock file exists: $LOCK_FILE) ==="
-    exit 1
+if [ ! -f "$ACTIVE_FILE" ]; then
+  echo "=== ERROR: .active_project fehlt! ==="
+  exit 1
 fi
 
-touch "$LOCK_FILE"
-trap 'rm -f "$LOCK_FILE"; echo "=== Autopilot exited ==="' EXIT
+PROJ=$(tr -d '[:space:]' < "$ACTIVE_FILE")
+PROJ_DIR="$ROOT_DIR/games/$PROJ"
+
+if [ ! -d "$PROJ_DIR" ]; then
+  echo "=== ERROR: Projektordner $PROJ_DIR existiert nicht! ==="
+  exit 1
+fi
+
+if [ -e "$LCK_FILE" ]; then
+  echo "=== ERROR: Autopilot läuft bereits ($LCK_FILE) ==="
+  exit 1
+fi
+
+touch "$LCK_FILE"
+trap 'rm -f "$LCK_FILE"; echo "=== Autopilot beendet ==="' EXIT
+
+if ! curl -s --max-time 2 http://127.0.0.1:3001/v1/models >/dev/null; then
+  echo "=== Starte FreeLLMAPI auf Port 3001... ==="
+  nohup node ~/freellmapi/server.js > /tmp/freellmapi.log 2>&1 &
+  sleep 3
+fi
+
+cd "$PROJ_DIR"
+git -C "$ROOT_DIR" add -A && git -C "$ROOT_DIR" commit -m "Auto-Backup ($PROJ)" >/dev/null 2>&1 || true
 
 FAIL_COUNT=0
-
 get_completed_tasks_count() {
-    grep -o -- "- \[x\]" TASKS.md 2>/dev/null | wc -l | tr -d '[:space:]'
+  grep -o -- "- [x]" "$PROJ_DIR/TASKS.md" 2>/dev/null | wc -l | tr -d '[:space:]'
 }
 
-echo "=== Autopilot started with bulletproof resilience ==="
+echo "=== Autopilot gestartet für Projekt: $PROJ ==="
 
-while grep -q -- "- \[ \]" TASKS.md; do
-    echo "=================================================="
-    echo "=== Autopilot: Checking state before new task ==="
-    echo "=================================================="
+while grep -q -- "- [ ]" "$PROJ_DIR/TASKS.md"; do
+  echo "=========================================="
+  echo "=== Projekt: $PROJ | Prüfe nächsten Task ==="
+  echo "=========================================="
 
-    # Self-Healing: Run node test.js. If broken code lingers, checkout uncommitted changes (except TASKS.md and autopilot.log)
-    if ! node test.js; then
-        echo "=== Self-Healing: test.js failed. Restoring clean state with git checkout... ==="
-        git checkout -- . || true
-        # Ensure TASKS.md is preserved
-        git checkout HEAD -- TASKS.md || true
+  prev_completed=$(get_completed_tasks_count)
+  echo "=== Abgeschlossene Tasks bisher: $prev_completed ==="
+  echo "=== Starte Cline (Timeout 600s)... ==="
+
+  set +e
+  timeout 600s cline -y "Lies TASKS.md und .clinerules im aktuellen Ordner ($PROJ_DIR), arbeite den ersten offenen Punkt (- [ ]) ab, teste mit node $ROOT_DIR/test.js, hake ihn in TAWKS.md als (- [x]) ab und protokolliere kurz in PROGRESS.md." < /dev/null
+  cline_exit=$?
+  set -e
+
+  curr_completed=$(get_completed_tasks_count)
+
+  if [ "$curr_completed" -gt "$prev_completed" ]; then
+    echo "=== SUCCESS: Task abgehakt! ==="
+    FAIL_COUNT=0
+    git -C "$ROOT_DIR" add -A && git -C "$ROOT_DIR" commit -m "[$PROJ] Task abgeschlossen" >/dev/null 2>&1 || true
+    git -C "$ROOT_DIR" push || echo "=== WARNING: git push fehlgeschlagen, mache weiter... ==="
+    echo "=== Warte 65 Sekunden (API-Cooldown-Schutz)... ==="
+    sleep 65
+  else
+    FAIL_COUNT=$((FAIL_COUNT + 1))
+    echo "=== WARNING: Kein Task abgeschlossen (Exit: $cline_exit). Fehler: $FAIL_COUNT / 10 ==="
+
+    if [ "$FAIL_COUNT" -ge 10 ]; then
+      echo "=== ERROR: 10 Fehlversuche in Folge. Stoppe Autopilot. ==="
+      exit 1
     fi
 
-    prev_completed=$(get_completed_tasks_count)
-    echo "=== Current completed tasks count: $prev_completed ==="
-    echo "=== Starting Cline task execution (timeout 600s, non-interactive TTY fix)... ==="
-
-    set +e
-    timeout 600s cline -y "Lies TASKS.md, arbeite den ersten offenen Punkt (- [ ]) durch alle 4 Studio-Rollen ab, teste mit node test.js, hake ihn als (- [x]) ab und mache git commit." < /dev/null
-    cline_exit=$?
-    set -e
-
-    curr_completed=$(get_completed_tasks_count)
-
-    if [ "$curr_completed" -gt "$prev_completed" ]; then
-        echo "=== SUCCESS: Task completed and checked off! ==="
-        FAIL_COUNT=0
-        echo "=== Pushing changes to git... ==="
-        git push || echo "=== WARNING: git push failed (no network?), continuing... ==="
-        echo "=== Waiting 60 seconds before next task... ==="
-        sleep 60
+    if [ "$FAIL_COUNT" -le 3 ]; then
+      wait_time=65
+    elif [ "$FAIL_COUNT" -le 6 ]; then
+      wait_time=180
     else
-        FAIL_COUNT=$((FAIL_COUNT + 1))
-        echo "=== WARNING: No task completed or run failed (Cline exit code: $cline_exit). Fail count: $FAIL_COUNT / 10 ==="
-
-        if [ "$FAIL_COUNT" -ge 10 ]; then
-            echo "=== ERROR: 10 consecutive failures reached (~35 min disruption / limit). Stopping autopilot safely. ==="
-            exit 1
-        fi
-
-        # Smart exponential backoff waiting
-        if [ "$FAIL_COUNT" -le 3 ]; then
-            wait_time=60
-        elif [ "$FAIL_COUNT" -le 6 ]; then
-            wait_time=180
-        else
-            wait_time=300
-        fi
-
-        echo "=== Waiting $wait_time seconds before retry (backoff safeguard)... ==="
-        sleep "$wait_time"
+      wait_time=300
     fi
+
+    echo "=== Warte $wait_time Sekunden vor nächstem Versuch... ==="
+    sleep "$wait_time"
+  fi
 done
 
-echo "=== All tasks successfully completed! Final git push... ==="
-git push || echo "=== WARNING: Final git push failed (no network?), skipping... ==="
-echo "=== Autopilot completed successfully ==="
-
-
+echo "=== Alle Tasks für $PROJ erledigt! Finaler Git Push... ==="
+git -C "$ROOT_DIR" add -A && git -C "$ROOT_DIR" commit -m "[$PROJ] Alle Tasks erledigt" >/dev/null 2>&1 || true
+git -C "$ROOT_DIR" push || true
+echo "=== Autopilot fertig ==="
