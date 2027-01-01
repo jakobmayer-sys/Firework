@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -Euo pipefail
+set -uo pipefail
 
 ROOT_DIR="/workspaces/Firework"
 ACTIVE_FILE="$ROOT_DIR/.active_project"
@@ -37,7 +37,7 @@ git -C "$ROOT_DIR" add -A && git -C "$ROOT_DIR" commit -m "Auto-Backup ($PROJ)" 
 
 FAIL_COUNT=0
 get_completed_tasks_count() {
-  grep -o -- "- [x]" "$PROJ_DIR/TASKS.md" 2>/dev/null | wc -l | tr -d '[:space:]'
+  grep -o -- "- [x]" "$PROJ_DIR/TASKS.md" 2>/dev/null | wc -l || true | tr -d '[:space:]'
 }
 
 echo "=== Autopilot gestartet für Projekt: $PROJ ==="
@@ -54,7 +54,7 @@ while grep -qF -- "- [ ]" "$PROJ_DIR/TASKS.md"; do
   set +e
   timeout 600s cline -y "Lies TASKS.md und .clinerules im aktuellen Ordner ($PROJ_DIR), arbeite den ersten offenen Punkt (- [ ]) ab, teste mit node $ROOT_DIR/test.js, hake ihn in TAWKS.md als (- [x]) ab und protokolliere kurz in PROGRESS.md." < /dev/null
   cline_exit=$?
-  set -e
+  
 
   curr_completed=$(get_completed_tasks_count)
 
