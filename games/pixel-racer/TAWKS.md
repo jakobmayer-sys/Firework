@@ -1,0 +1,1 @@
+- [x] Aufgabe 2: Deterministische Fahrphysik, 6-Gang-Getriebe, Reifentemperatur & Grip (`physics.js`)
