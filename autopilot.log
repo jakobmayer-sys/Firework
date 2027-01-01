@@ -1,1 +1,2 @@
 nohup: ignoring input
+=== ERROR: Autopilot is already running (Lock file exists: /tmp/autopilot.lock) ===
