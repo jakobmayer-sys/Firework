@@ -1,5 +1,5 @@
-const { chromium } = require('playwright');
-const { spawn } = require('child_process');
+import { chromium } from 'playwright';
+import { spawn } from 'child_process';
 
 (async () => {
   const srv = spawn('npx', ['http-server', '-p', '5502', '-c-1'], { stdio: 'ignore' });
