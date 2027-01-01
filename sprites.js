@@ -7,7 +7,7 @@ window.PixelSprites = {
         49: [0b00000, 0b00111, 0b00111, 0b01110, 0b01110, 0b00111, 0b00011],
         50: [0b00000, 0b01110, 0b10001, 0b10001, 0b10001, 0b10001, 0b01110],
     },
-    drawText: function(ctx, text, x, y, scale, color) {
+    drawText: function(ctx, text, x, y, scale, color, align, shadowColor) {
         scale = scale || 1;
         color = color || '#fff';
         for (let i = 0; i < text.length; i++) {
@@ -25,6 +25,5 @@ window.PixelSprites = {
             }
         }
     },
-    getCarSprite: function() { return document.createElement('canvas'); },
     init: function() {}
 };
