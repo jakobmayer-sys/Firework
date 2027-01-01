@@ -19,8 +19,10 @@ window.Player = {
     const goggle = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.2, 0.25), mat(0x333333, 0.2));
     goggle.position.set(0, 1.35, 0.25); this.mesh.add(goggle);
 
-    const pack = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.8, 0.35), mat(0x444444));
-    gpack.position.set(0, 0.6, -0.35); this.mesh.add(pack);
+    const gpack = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.8, 8), mat(0x444444));
+    const gpackTop = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 12), mat(0x444444));
+    gpackTop.position.set(0, 0.8, 0); gpack.add(gpackTop);
+    gpack.position.set(0, 0.6, -0.35); this.mesh.add(gpack);
     for(let i = -1; i <= 1; i++) {
       const rkt = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.6, 6), mat(0xd9381e));
       rkt.position.set(i * 0.2, 1.1, -0.35); this.mesh.add(rkt);
@@ -41,7 +43,7 @@ window.Player = {
     const mkLeg = (x) => {
       const g = new THREE.Group(); g.position.set(x, 0.4, 0);
       const leg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), mat(0x224466, 0.7));
-      leg.position.y = -0.4; g.add(leg); this.mesh.add(g); return g;
+      leg.position.y = 0; g.add(leg); this.mesh.add(g); return g;
     };
     mkLeg(-0.22); mkLeg(0.22);
 
