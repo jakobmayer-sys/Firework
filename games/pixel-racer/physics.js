@@ -19,10 +19,8 @@ window.Physics = {
             };
         }
     },
-    update: function(time) {
-        this.dt = (time - this.lastTime) / 1000;
-        this.lastTime = time;
-        this.dt = Math.min(Math.max(this.dt, 0.001), 0.05);
+    update: function(rawDt) {
+        this.dt = Math.min(Math.max(rawDt || 0.016, 0.001), 0.05);
         const g = window.GAME_SIM;
 
         // --- tire temperature heat-up ---
@@ -61,7 +59,7 @@ window.Physics = {
         g.speed = Math.min(g.speed, topspeed);
 
         // --- gear shifting (automatic) ---
-        const gl = g.gearLimits;
+        const gl = g.gearLimits || [75, 135, 195, 250, 300, 340];
         if (g.gear < 6 && g.speed >= gl[g.gear]) g.gear = Math.min(6, g.gear + 1);
         if (g.gear > 1 && g.speed < gl[g.gear - 2] * 0.9) g.gear = Math.max(1, g.gear - 1);
 

@@ -63,5 +63,11 @@ window.Track = {
                 this.onIce = true;
             }
         }
+        
+        // Sync with GAME_SIM for physics
+        if (window.GAME_SIM) {
+            window.GAME_SIM.wetness = this.wetness;
+            window.GAME_SIM.onIce = this.onIce;
+        }
     }
 };

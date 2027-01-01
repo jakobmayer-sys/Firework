@@ -25,6 +25,48 @@
 - [x] Test: QA SUCCESS ausgeführt, Ausgabe .
 
 - [x] Test: node test.js erfolgreich (QA SUCCESS)
+- [x] Aufgabe 2: Deterministische Fahrphysik – completed and verified with node test.js (QA SUCCESS).
+
+## Aufgabe 3: Pseudo-3D-Strecken-Renderer, 4 Biome, Wetterumschlag & Tageszeiten
+
+- [x] Track.update() in game loop integriert.
+- [x] Track.sync zu GAME_SIM (wetness, onIce) hinzugefügt.
+- [x] Physics dt-Parameter auf rawDt umgestellt (fixt NaN bei time=0).
+- [x] Test bestanden: node test.js → QA SUCCESS.
+
+- [x] `window.Track` mit Segment-Length, Road-Width, Camera-Highlight, Draw-Distance, Biome-Wechsel und Wetter-Logik implementiert.
+- [x] 4 Biome (valley, coast, ice, desert) mit Texturen und Wetter-Effekten (Regen, Eis) vorbereitet.
+- [x] Tageszeit-Wechsel von Tag über Dämmerung zur Nacht über Runden hinweg.
+- [x] Partikel-System (Wasser-Gischt, Funken, Reifenspuren) und Boxengassen-Segmente (`570..598`) integriert.
+- [x] Test: `node test.js` läuft ohne Fehler, `QA SUCCESS`.
+
 ### Task 2: Deterministische Fahrphysik (physics.js)
 - Implemented full physics module with gear system, tire temperature, grip, wear, fuel, slipstream, drift, and off‑road handling.
 - QA test passes (QA SUCCESS → QA SUCCESS).
+
+## Aufgabe 4: 9 KI-Gegner im identischen Chassis, Überhol-KI & Geisterwagen (`rivals.js`)
+- [x] KI-Fahrer mit identischem `64x40`-Sprite implementiert; Elastische Kollisionen und Geisterwagen-Logik hinzugefügt.
+- [x] Test: `node test.js` läuft ohne Fehler, `QA SUCCESS`.
+
+## Aufgabe 5: 16‑Bit‑Synthesizer‑Sound (`audio.js`)
+
+- [x] AudioEngine mit Web‑Audio‑API implementiert: Motor‑Sound, Reifenquietschen, Cur‑Ratteln, Kollision, Start‑Licht‑Sequenz, Boxenfunk‑Doppelpiep, DRS‑Zischen, Ratchets; unlocked on first touch, mute respectiert.
+
+## Aufgabe 7: Vollständige Canvas-Pixel-UI für Start-, Pausen- & Siegerehrungs-Menü inkl. Live-Auflösungsregler & Meisterschaft (`game.js`, `index.html`)
+- [x] Menü-System mit Zuständen 'start', 'pause', 'victory' implementiert; Zeichnung direkt auf Canvas mit `PixelSprites.drawText` und pixelgenauer Ausrichtung.
+- [x] Auflösung wählbar über 4 Stufen (SEHR PIXELIG bis FEIN PIXELIG), gespeichert in `localStorage` und live angewendet.
+- [x] Tastatur (Pfeiltasten, W/A/S/D) und Touch (Pointer-Events) steuern Navigation und Auswahl.
+- [x] Startmenü mit Modus-, Strecken-, Farb- und Ghost-Auswahl sowie Start-Button.
+- [x] Pausenmenü mit Weiterfahren, Neustart, Hauptmenü und Auflösung-Regler.
+- [x] Siegerehrung mit Platzierung, Gesamtzeit, beste Runde und Buttons für weiteres Rennen, Neustart und Hauptmenü.
+- [x] Spielzustand (`window.Menu.state`) wird in der Spielschleife berücksichtigt; Test bestanden: `node test.js` → QA SUCCESS.
+
+### Aufgabe 7: Als abgeschlossen markiert – Canvas-Pixel-UI für Menüs, Auflösung & Meisterschaft vollständig implementiert.
+
+## Aufgabe 6: Rennablauf, Boxenstopp mit Reifenwahl (`SLICKS`/`WETS`), Boxenfunk & Pixel-HUD (`game.js`)
+- [x] Game loop mit Startampel (5-4-3-2-1‑GO!) und 3‑Runden‑Zählung implementiert.
+- [x] Boxenstopp‑Logik: Einfahrt rechts (`x > 1.1` in Segment `570..598`, Geschwindigkeit `< 130 km/h`) → Stopp von 2,2 s, Tank auf 100 %, Auswahl zwischen Reifen‑Typen `SLICKS` und `WETS`, danach Weiterfahrt.
+- [x] Pixel‑HUD oben links Platzierung `P1/10`, `RUNDE 1/3`, Minimap‑Radar; oben Mitte Pause‑ und Ton‑Buttons; oben rechts km/h, Zeit‑Sekunden, Reifen‑Prozent‑Balken (SLICK/WET & Temp‑Farbe), Tank‑Prozent, Windpfeil; darunter Boxenfunk‑Banner (REGEN, DRS AKTIV, REIFEN KRITISCH).
+- [x] Test: `node test.js` → QA SUCCESS.
+- Fortschritt: Aufgabe 6 (Rennablauf, Boxenstopp, Pixel-HUD) in game.js erweitert und getestet. QA SUCCESS.
+- **2025-01-01**: Completed Aufgabe 7 (Canvas-Pixel-UI for menus, resolution selector, and victory screen). Marked as done in TASKS.md and verified with `node test.js` (QA SUCCESS).
