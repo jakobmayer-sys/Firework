@@ -1,0 +1,16 @@
+# Projekt: Retro Formula Pixel Racer (16-Bit Pseudo-3D & Tiefe Fahrphysik)
+
+## Vorgaben (EXAKT EINHALTEN)
+- Canvas `<canvas id="gameCanvas" width="480" height="270">` (`78dvh`, `image-rendering: pixelated;`), darunter Touch-Leiste (`22dvh`, `touch-action: none`) mit 4 Buttons: `#btnLeft` (`◄`), `#btnRight` (`►`), `#btnBrake` (`Bremse`), `#btnGas` (`Gas`).
+- ALLE Menüs (Start, Pause inkl. Auflösungsregler, Boxenstopp-Reifenwahl, Siegerehrung) direkt als Pixel-Grafik auf `<canvas>` (`imageSmoothingEnabled = false`) zeichnen, damit Menüs & Schriften in der eingestellten Pixelstärke mitverpixeln.
+- Scripte in `index.html`: `sprites.js`, `physics.js`, `track.js`, `rivals.js`, `audio.js`, `game.js`.
+- Globale Objekte: `window.PixelSprites`, `window.Physics`, `window.Track`, `window.Rivals`, `window.AudioEngine`, `window.GAME_SIM` (`speed`, `lap`, `position`, `tireWear`, `fuel`, `biome` immer endliche Werte, plus `window.__QA_READY = true`).
+
+## Aufgabenliste
+- [ ] Aufgabe 1: Grundgerüst (`index.html`, `style.css`), `5x7`-Bitmap-Pixel-Font & hochdetailliertes `64x40`-Formelwagen-Chassis (`sprites.js`) mit Doppelflügel (inkl. klappbarem DRS), Fahrerhelm (lenkt mit), Seitenkästen, profilierten 2-Frame-Breitreifen, Bremslicht, Auspuffflammen (>295 km/h) und identischer Bauform per Paletten-Swap für alle 10 Teams (`lime`, `orange`, `pink`, `blue`, `cyan`, `purple`, `yellow`, `red`, `white`, `emerald`) sowie `32x48`-Objekte (`tree`, `palm`, `snowTree`, `cactus`, `pitSign`, `startGate`).
+- [ ] Aufgabe 2: Fahrphysik (`physics.js`): 6-Gang-Automatik bis 340 km/h (380 km/h mit Windschatten + DRS), Reifentemperatur (`SLICKS` vs. `WETS` auf Trocken/Regen/Eis), Fliehkraft & Driften (`lateralSlip`), Reifenverschleiß & Tankverbrauch, Offroad-Abbremsung.
+- [ ] Aufgabe 3: Pseudo-3D-Strecken-Renderer (`track.js`): 4 Biomes (`valley` Grünes Tal, `coast` Küsten-Pass mit Regen/Pfützen, `ice` Eis-Gipfel mit Schnee/Eisplatten, `desert` Wüsten-Canyon mit Sand/Seitenwind), dynamischer Wetterumschlag im Rennen, Tageszeitenwechsel (Tag -> Dämmerung -> Nacht mit Scheinwerfern), Wasser-Gischt, Funken, Reifenspuren und Boxengasse rechts vor Start/Ziel.
+- [ ] Aufgabe 4: 9 KI-Gegner im identischen Chassis (`rivals.js`) mit Überhol-KI, elastischen Kollisionen, Geisterwagen (`Ghost Car` aus `localStorage`) und Live-Platzierung `P1/10`..`P10/10`.
+- [ ] Aufgabe 5: 16-Bit-Synthesizer-Sound (`audio.js`) per Web Audio API: Motorensound nach Drehzahl/Gang, Reifenquietschen, Curb-Rattern, Kollision, Startampel, Boxenfunk-Beep, DRS-Zischen, Boxenstopp-Schlagschrauber.
+- [ ] Aufgabe 6: Rennablauf, Boxenstopp mit Reifenwahl (`SLICKS`/`WETS`), Boxenfunk-Banner & Pixel-HUD (`game.js`): Startampel, Boxenstopp in der Boxengasse (Tank & Reifen 100 %), HUD (`P1/10`, `Runde 1/3`, Minimap, `km/h`, `Zeit`, `REIFEN %`, `TANK %`, Windpfeil).
+- [ ] Aufgabe 7: Vollständige Canvas-Pixel-UI für Start-, Pausen- & Siegerehrungs-Menü (`game.js`): Startmenü (Einzelrennen / 4-Rennen-Meisterschaft, 4 Strecken, 10 Wagenfarben, Ghost An/Aus), Pausenmenü mit **Live-Auflösungs-Regler** (`240x135`, `360x202`, `480x270`, `640x360` – verpixelt Spiel & Menüs sofort live), Siegerehrung & finaler QA-Check (`node test.js`).
