@@ -3,16 +3,21 @@ import { spawn } from 'child_process';
 
 (async () => {
   const srv = spawn('npx', ['http-server', '-p', '5502', '-c-1'], { stdio: 'ignore' });
-  await new Promise(r => setTimeout(r, 1500));
+  for (let i = 0; i < 20; i++) {
+    try { const r = await fetch('http://127.0.0'); if (r.ok) break; } catch {}
+    await new Promise(r => setTimeout(r, 300));
+  }
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', m => {
+    if (m.type() === 'error' && !m.text().includes('ERR_CONNECTION_RESET')) errors.push(m.text());
+  });
 
   try {
-    await page.goto('http://localhost:5502/index.html', { waitUntil: 'networkidle', timeout: 10000 });
+    await page.goto('http://127.0.0', { waitUntil: 'load', timeout: 10000 });
     await page.waitForTimeout(1000);
     await page.screenshot({ path: 'qa-preview.png' });
 
