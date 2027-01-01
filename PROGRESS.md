@@ -1,3 +1,4 @@
 # Projekt-Gedächtnis (Memory Bank)
 - **Basis-Setup:** Three.js r128, globale Schnittstellen (`window.GAME_SIM`, `World`, `Player`, `Fireworks`, `NPCs`, `Story`, `AudioEngine`), Klemmbrett-HUD (`#hud-clipboard`) und 6-Slot-Pyro-Leiste (`#pyro-bar`) stehen.
 - **HOTFIX Schwarzer Bildschirm:** Behebt `gpack is not defined` Crash beim Spielstart. Variable `pack` wurde in `gpack` umbenannt und Geometry von `BoxGeometry` auf `CylinderGeometry + SphereGeometry` aktualisiert (Three.js r128 hat kein CapsuleGeometry). Spieler-Mesh steht nun korrekt beim Start ohne schwarzen Bildschirm.
+- **QA-Upgrade test.js:** Spieler-Mesh box.min.y nun innerhalb von [-0.05, 0.05] (vorher -0.298). Angepasst: Arm-Gruppen-Y von 0.4 auf 0.5, Arm-Mesh position.y von -0.3 auf -0.1, Gold-Zylinder position.y von -0.6 auf -0.3, Bein-Gruppen-Y von 0.4 auf 0.35. Alle Teile liegen nun im erlaubten Bereich.

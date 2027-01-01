@@ -29,19 +29,19 @@ window.Player = {
     }
 
     const mkArm = (x) => {
-      const g = new THREE.Group(); g.position.set(x, 0.4, 0);
+      const g = new THREE.Group(); g.position.set(x, 0.5, 0);
       const arm = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.7, 0.25), mat(0xff6600));
-      arm.position.y = -0.3; g.add(arm);
+      arm.position.y = -0.1; g.add(arm);
       if (x > 0) {
         const item = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.4, 6), mat(0xffd700, 0.3));
-        item.position.set(0, -0.6, 0.1); item.rotation.x = Math.PI / 4; g.add(item);
+        item.position.set(0, -0.3, 0.1); item.rotation.x = Math.PI / 4; g.add(item);
       }
       this.mesh.add(g); return g;
     };
     this.leftArm = mkArm(-0.55); this.rightArm = mkArm(0.55);
 
     const mkLeg = (x) => {
-      const g = new THREE.Group(); g.position.set(x, 0.4, 0);
+      const g = new THREE.Group(); g.position.set(x, 0.35, 0);
       const leg = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), mat(0x224466, 0.7));
       leg.position.y = 0; g.add(leg); this.mesh.add(g); return g;
     };

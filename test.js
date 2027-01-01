@@ -29,10 +29,16 @@ import { spawn } from 'child_process';
   await browser.close();
   srv.kill();
 
-  if (Math.abs(playerY) < 0.1 && state.hasWorld && state.hasFireworks) {
+  if (playerY < -0.05 || playerY > 0.05) {
+    console.error(`QA ERROR: Player box.min.y (${playerY}) is outside allowed range [-0.05, 0.05]!`);
+    process.exit(1);
+  }
+
+  if (Math.abs(playerY) <= 0.05 && state.hasWorld && state.hasFireworks) {
     console.log('QA SUCCESS');
     process.exit(0);
   } else {
+    console.error('QA ERROR: Missing required game modules or invalid state.');
     process.exit(1);
   }
 })();
