@@ -4,7 +4,7 @@ import { spawn } from 'child_process';
 (async () => {
   const srv = spawn('npx', ['http-server', '-p', '5502', '-c-1'], { stdio: 'ignore' });
   for (let i = 0; i < 20; i++) {
-    try { const r = await fetch('http://127.0.0'); if (r.ok) break; } catch {}
+    try { const r = await fetch('http://localhost:5502/index.html'); if (r.ok) break; } catch {}
     await new Promise(r => setTimeout(r, 300));
   }
 
@@ -17,7 +17,7 @@ import { spawn } from 'child_process';
   });
 
   try {
-    await page.goto('http://127.0.0', { waitUntil: 'load', timeout: 10000 });
+    await page.goto('http://localhost:5502/index.html', { waitUntil: 'load', timeout: 10000 });
     await page.waitForTimeout(1000);
     await page.screenshot({ path: 'qa-preview.png' });
 
