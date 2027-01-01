@@ -2,6 +2,7 @@ window.GAME_SIM = {
   chapter: 1,
   money: 100,
   chaosScore: 0,
+  applause: 50,
   activeTool: 0,
   isFlyingPlane: false
 };

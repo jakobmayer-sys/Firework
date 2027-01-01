@@ -8,9 +8,9 @@ for (const file of fs.readdirSync('.').filter(f => f.endsWith('.js') && f !== 't
 
 (async () => {
   if (!fs.existsSync('index.html')) process.exit(0);
-  const srv = spawn('npx', ['http-server', '-p', '5502', '-c-1'], { stdio: 'ignore' });
-  await new Promise(r => setTimeout(r, 1500));
-  const browser = await chromium.launch({ args: ['--no-sandbox', '--disable-setuid-sandbox'] });
+  const srv = spawn('python3', ['-m', 'http.server', '5502'], { stdio: 'ignore' });
+  await new Promise(r => setTimeout(r, 1000));
+  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] });
   const page = await browser.newPage({ viewport: { width: 1024, height: 768 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

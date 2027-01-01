@@ -18,7 +18,9 @@ window.World = {
       { x: -10, z: -20, w: 12, h: 14, d: 12, color: 0xf0ad4e }
     ].forEach(cfg => this.buildBuilding(cfg));
     const tuk = new THREE.Group();
-    tuk.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(3, 2.2, 5), new THREE.MeshStandardMaterial({ color: 0xe76f51 })), { position: new THREE.Vector3(0, 1.3, 0) }));
+    const tukMesh = new THREE.Mesh(new THREE.BoxGeometry(3, 2.2, 5), new THREE.MeshStandardMaterial({ color: 0xe76f51 }));
+    tukMesh.position.set(0, 1.3, 0);
+    tuk.add(tukMesh);
     tuk.position.set(-15, 0, -2); this.scene.add(tuk); this.buildings.push({ mesh: tuk, isStatic: true, type: 'tuktuk' });
   },
   buildBuilding(cfg) {
