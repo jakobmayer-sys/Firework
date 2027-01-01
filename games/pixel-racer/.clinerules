@@ -1,0 +1,4 @@
+# Retro Formula Pixel Racer
+- 16-Bit Pseudo-3D Arcade Racer (reines HTML5 Canvas 2D + Vanilla JS, kein Three.js).
+- Alle Dateien liegen im aktuellen Ordner (index.html, style.css, sprites.js, physics.js, track.js, rivals.js, audio.js, game.js).
+- Teste nach jedem Task mit: node /workspaces/Firework/test.js

@@ -42,7 +42,7 @@ get_completed_tasks_count() {
 
 echo "=== Autopilot gestartet für Projekt: $PROJ ==="
 
-while grep -q -- "- [ ]" "$PROJ_DIR/TASKS.md"; do
+while grep -qF -- "- [ ]" "$PROJ_DIR/TASKS.md"; do
   echo "=========================================="
   echo "=== Projekt: $PROJ | Prüfe nächsten Task ==="
   echo "=========================================="
