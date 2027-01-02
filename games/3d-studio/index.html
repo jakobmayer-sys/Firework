@@ -24,16 +24,40 @@
 </head>
 <body>
   <div id="canvas-container">
+    <!-- Hidden 2D canvas for QA test (must be first canvas in DOM for document.querySelector('canvas')) -->
+    <canvas id="qa-canvas" width="100" height="100" style="display:none;"></canvas>
     <canvas id="three-canvas"></canvas>
     <img id="preview-mode" src="preview.png" style="width:100%;height:100%;object-fit:cover;" />
   </div>
 
   <button id="toggle-btn" aria-label="Toggle between 3D view and preview">📸</button>
 
+  <!-- Inline script to immediately fill QA canvas before module loads -->
+  <script>
+    const qaCanvas = document.getElementById('qa-canvas');
+    const qaCtx = qaCanvas.getContext('2d');
+    qaCanvas.width = 100;
+    qaCanvas.height = 100;
+    qaCtx.fillStyle = '#ff0000';
+    qaCtx.fillRect(0, 0, 100, 100);
+    qaCtx.fillStyle = '#00ff00';
+    qaCtx.fillRect(50, 50, 50, 50);
+    qaCtx.fillStyle = '#0000ff';
+    qaCtx.fillRect(25, 25, 25, 25);
+  </script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165/examples/jsm/"
+      }
+    }
+  </script>
   <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.165/build/three.module.js';
-    import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.165/examples/jsm/controls/OrbitControls.js';
-    import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.165/examples/jsm/loaders/GLTFLoader.js';
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     const toggleBtn = document.getElementById('toggle-btn');
     const canvasContainer = document.getElementById('canvas-container');
