@@ -28,7 +28,7 @@ trap 'rm -f "$LCK_FILE"; echo "=== Autopilot beendet ==="' EXIT
 
 if ! curl -s --max-time 2 http://127.0.0.1:3001/v1/models >/dev/null; then
   echo "=== Starte FreeLLMAPI auf Port 3001... ==="
-  nohup npm --prefix ~/freellmapi run dev > /tmp/freellmapi.log 2>&1 &
+  setsid npm --prefix ~/freellmapi run dev </dev/null >/tmp/freellmapi.log 2>&1 & sleep 5
   sleep 3
 fi
 

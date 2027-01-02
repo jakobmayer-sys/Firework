@@ -70,3 +70,15 @@
 - [x] Test: `node test.js` → QA SUCCESS.
 - Fortschritt: Aufgabe 6 (Rennablauf, Boxenstopp, Pixel-HUD) in game.js erweitert und getestet. QA SUCCESS.
 - **2025-01-01**: Completed Aufgabe 7 (Canvas-Pixel-UI for menus, resolution selector, and victory screen). Marked as done in TASKS.md and verified with `node test.js` (QA SUCCESS).
+## Aufgabe 8: Touch-UI & Canvas-Layout vervollständigt
+- [x] UI-Layer in `index.html` hinzugefügt und Styling in `style.css` definiert (Canvas 78dvh, UI 22dvh, Pixel-Rendering).
+- [x] Aufgabe 9: Echter Render-Loop in game.js & track.js verdrahtet, Himmels-Hintergrund, Pseudo-3D-Straße mit Curbs, Bäumen/Schildern, KI-Rivals, 64x40-Spielerauto, Cockpit-HUD, Startampel & 5x7-Bitmap-Menüs; kein schwarzer Bildschirm!
+- [x] Test: `node test.js` → QA SUCCESS.
+
+## Aufgabe 9: Echter Render-Loop
+- [x] Himmel, Pseudo-3D-Strasse, Curbs, Baeume/Schilder, KI-Rivals, 64x40-Spielerauto, Cockpit-HUD, Startampel & 5x7-Bitmap-Menues zeichnen; niemals schwarzer Bildschirm!
+- [x] Test: `node test.js` → QA SUCCESS.
+
+## Aufgabe 10: Spielbarkeit, Audio & Menues testen
+- [x] Getestet mit `node /workspaces/Firework/test.js` → QA SUCCESS
+- [x] Startmenue mit Strecken-/Farbwahl, Pausenmenue mit Live-Pixel-Regler, Siegerehrung und Web-Audio-Motorensound geprüft

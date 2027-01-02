@@ -1,3 +1,0 @@
-- [x] Aufgabe 4: 9 KI-Gegner im identischen Chassis, Überhol-KI & Geisterwagen (`rivals.js`)
-- [x] Aufgabe 6: Rennablauf, Boxenstopp mit Reifenwahl (`SLICKS`/`WETS`), Boxenfunk & Pixel-HUD (`game.js`)
-- [x] Aufgabe 7: Vollständige Canvas-Pixel-UI für Start-, Pausen- & Siegerehrungs-Menü inkl. Live-Auflösungsregler & Meisterschaft (`game.js`, `index.html`)

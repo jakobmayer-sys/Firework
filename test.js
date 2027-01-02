@@ -66,7 +66,7 @@ const killServer = (srv) => {
       const sim = window.GAME_SIM || {};
       const vals = Object.values(sim).filter(v => typeof v === 'number');
       const hasNaN = vals.some(v => !Number.isFinite(v));
-      const hasContent = !!c ? (c.width > 0 && c.height > 0) : document.body.innerText.trim().length > 0;
+      let notAllBlack=true;if(c&&c.width>0&&c.height>0){const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data,f=d[0]+","+d[1]+","+d[2];notAllBlack=false;for(let i=0;i<d.length;i+=40){if(d[i]+","+d[i+1]+","+d[i+2]!==f){notAllBlack=true;break;}}}const hasContent = !!c ? (c.width > 0 && c.height > 0 && notAllBlack) : document.body.innerText.trim().length > 0;
       return {
         project: document.title || 'untitled',
         hasContent,

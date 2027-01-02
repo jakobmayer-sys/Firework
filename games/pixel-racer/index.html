@@ -2,15 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Retro Formula Pixel Racer</title>
-    <style>
-        body { margin: 0; overflow: hidden; background: #090d16; font-family: 'Arial', sans-serif; }
-        #gameCanvas { display: block; width: 100%; height: 100%; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <canvas id="gameCanvas" width="480" height="270"></canvas>
+    <div id="uiLayer">
+        <button id="btnLeft">◄</button>
+        <button id="btnRight">►</button>
+        <div class="spacer"></div>
+        <button id="btnBrake">Bremse</button>
+        <button id="btnGas">Gas</button>
+    </div>
     <script src="sprites.js"></script>
     <script src="physics.js"></script>
     <script src="track.js"></script>

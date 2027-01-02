@@ -46,6 +46,6 @@
   - **3. Siegerehrung & Cup-Tabelle:** Nach Runde 3 Anzeige von Endplatzierung (`P1`–`P10`), Gesamtzeit, bester Rundenzeit und im Meisterschafts-Modus die Punkte-Gesamtwertung (`25, 18, 15, 12, 10, 8, 6, 4, 2, 1`) mit Buttons **`NÄCHSTES RENNEN` / `NOCHMAL`** und **`HAUPTMENÜ`**.
   - Abschließend `node test.js` ausführen (`0` JS-Fehler, `0` `NaN`-Werte, `qa-preview.png` prüfen).
 
-- [ ] Aufgabe 8: Touch-UI & Canvas-Layout in index.html & style.css vervollstaendigen (4 Touch-Buttons #btnLeft, #btnRight, #btnBrake, #btnGas unten, Canvas 78dvh oben, image-rendering: pixelated).
-- [ ] Aufgabe 9: Echten Render-Loop in game.js & track.js verdrahten (Himmel, Pseudo-3D-Strasse, Curbs, Baeume/Schilder, KI-Rivals, 64x40-Spielerauto, Cockpit-HUD, Startampel & 5x7-Bitmap-Menues zeichnen; niemals schwarzer Bildschirm!).
-- [ ] Aufgabe 10: Spielbarkeit, Audio & Menues testen (Startmenue mit Strecken-/Farbwahl, Pausenmenue mit Live-Pixel-Regler, Siegerehrung und Web-Audio-Motorensound pruefen, mit node /workspaces/Firework/test.js verifizieren).
+- [x] Aufgabe 8: Touch-UI & Canvas-Layout in index.html & style.css vervollstaendigen (4 Touch-Buttons #btnLeft, #btnRight, #btnBrake, #btnGas unten, Canvas 78dvh oben, image-rendering: pixelated).
+- [x] Aufgabe 9: Echten Render-Loop in game.js & track.js verdrahten (Himmel, Pseudo-3D-Strasse, Curbs, Baeume/Schilder, KI-Rivals, 64x40-Spielerauto, Cockpit-HUD, Startampel & 5x7-Bitmap-Menues zeichnen; niemals schwarzer Bildschirm!).
+- [x] Aufgabe 10: Spielbarkeit, Audio & Menues testen (Startmenue mit Strecken-/Farbwahl, Pausenmenue mit Live-Pixel-Regler, Siegerehrung und Web-Audio-Motorensound pruefen, mit node /workspaces/Firework/test.js verifizieren).

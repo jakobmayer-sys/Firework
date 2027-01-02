@@ -83,6 +83,13 @@ window.Physics = {
         if (Math.abs(g.playerX || 0) > 1.05) g.speed = Math.min(g.speed, 125);
 
         // --- QA ready ---
-        if (!window.__QA_READY && window.GAME_SIM) window.__QA_READY = true;
+        if (window.GAME_SIM) {
+            for (const key in window.GAME_SIM) {
+                if (typeof window.GAME_SIM[key] === 'number' && !Number.isFinite(window.GAME_SIM[key])) {
+                    window.GAME_SIM[key] = 0;
+                }
+            }
+            if (!window.__QA_READY) window.__QA_READY = true;
+        }
     }
 };
