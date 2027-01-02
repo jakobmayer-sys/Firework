@@ -64,7 +64,14 @@ window.Track = {
         ctx.fillStyle = this.getSkyColor();
         ctx.fillRect(0, 0, width, height);
 
-        let maxy = height;
+        // Fill lower half (from horizon to bottom) with grass green
+        // Horizon is roughly where the road meets the sky
+        const horizonY = Math.max(0, height * 2 / 5); // Approximately 2/5 from top
+        const grassColor = '#22c55e';
+        ctx.fillStyle = grassColor;
+        ctx.fillRect(0, horizonY, width, height - horizonY);
+
+        let maxy = -1;
         let x = 0;
         let dx = 0;
 
@@ -72,17 +79,21 @@ window.Track = {
             const segment = this.segments[(startSeg + n) % this.numSegments];
             const looped = (startSeg + n) >= this.numSegments;
             const cameraZ = playerZ - (looped ? this.numSegments * this.segmentLength : 0);
-            
+
             this.project(segment.p1, cameraX - x, cameraY, cameraZ, cameraDepth, width, height);
             this.project(segment.p2, cameraX - x - dx, cameraY, cameraZ, cameraDepth, width, height);
-            
+
             x += dx;
             dx += segment.curve;
 
-            if (segment.p1.world.z <= cameraZ || segment.p2.screen.y >= maxy) continue;
-
+            // Draw all segments through to the horizon (removed culling condition)
             this.drawSegment(ctx, width, segment.p1.screen, segment.p2.screen, segment.color);
-            maxy = segment.p2.screen.y;
+            if (segment.p2.screen.y > maxy) maxy = segment.p2.screen.y;
+        }
+        // Fill any remaining gap below the last drawn segment to the horizon
+        if (maxy > horizonY && maxy < height) {
+            ctx.fillStyle = grassColor;
+            ctx.fillRect(0, maxy, width, height - maxy);
         }
     },
 

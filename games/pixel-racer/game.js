@@ -20,8 +20,13 @@ window.Player = {
         this.y = 0;
         this.z = 0;
         this.steer = 0;
+        this.steerState = 'center';
+        this.wheelFrame = 0;
         this.gas = 0;
         this.brake = 0;
+        this.isBraking = false;
+        this.hasFlame = false;
+        this.drsOpen = false;
     }
 };
 
@@ -62,6 +67,52 @@ function gameLoop(time) {
         } catch (e) {
             // Rendering error, continue
         }
+    }
+    
+    // Draw player car
+    try {
+        const carSprite = window.PixelSprites.getCarSprite(
+            window.GAME_SIM.biome || "lime",
+            window.Player.steerState || "center",
+            window.Player.wheelFrame || 0,
+            window.Player.isBraking || false,
+            window.Player.hasFlame || false,
+            window.Player.drsOpen || false
+        );
+        if (carSprite && carSprite.data) {
+            ctx.putImageData(carSprite, canvas.width / 2 - 32, canvas.height - 40);
+        }
+    } catch (e) {
+        // Drawing error, continue
+    }
+    
+    // Draw rivals
+    try {
+        if (window.Rivals && window.Rivals.cars) {
+            for (const rival of window.Rivals.cars) {
+                const rivalSprite = window.PixelSprites.getCarSprite(
+                    rival.paletteName || "orange",
+                    rival.steerState || "center",
+                    rival.wheelFrame || 0,
+                    rival.isBraking || false,
+                    rival.hasFlame || false,
+                    rival.drsOpen || false
+                );
+                if (rivalSprite && rivalSprite.data) {
+                    ctx.putImageData(rivalSprite, rival.x - 32, rival.y - 40);
+                }
+            }
+        }
+    } catch (e) {
+        // Drawing error, continue
+    }
+    
+    // Draw HUD
+    try {
+        window.PixelSprites.drawText(ctx, `P${window.GAME_SIM.lap || 0}/10`, 10, 10, 1, '#fff', 'left');
+        window.PixelSprites.drawText(ctx, `${(window.GAME_SIM.speed || 0).toFixed(0)} km/h`, canvas.width - 100, 10, 1, '#fff', 'right');
+    } catch (e) {
+        // Drawing error, continue
     }
     
     // Indicate that the system is ready after first frame

@@ -82,3 +82,13 @@
 ## Aufgabe 10: Spielbarkeit, Audio & Menues testen
 - [x] Getestet mit `node /workspaces/Firework/test.js` → QA SUCCESS
 - [x] Startmenue mit Strecken-/Farbwahl, Pausenmenue mit Live-Pixel-Regler, Siegerehrung und Web-Audio-Motorensound geprüft
+
+## Aufgabe 11: Render- und Layout-Bugs behoben
+- [x] Bug 1: track.js - Pseudo-3D-Strassenprojektion korrigiert, Straße reicht nun bis zum Horizonterfüllt (kein leerer Himmel unter dem Horizont)
+- [x] Bug 2: game.js - Startmenue-Overlay, 64x40-Spieler-Auto, KI-Rivalen und HUD-Leiste werden nun immer im Render-Loop gezeichnet
+- [x] Bug 3: style.css - Touch-Buttons (#btnLeft, #btnRight, #btnBrake, #btnGas) als grosse dunkle iPad-Buttons ueber die volle Bildschirmbreite unten angeordnet
+
+## Aufgabe 12: Letzte Grafik-Bugs behoben
+- [x] Bug 1: track.js - Pseudo-3D-Projektion angepasst, untere Canvas-Hälfte mit Wiesen-Gruen gefüllt, Straße läuft durchgehend bis Horizont
+- [x] Bug 2: game.js - Spieler-Auto nun als detailliertes 64x40-Pixel-Art-Formel-1-Auto mit Lenkungs- und Bremslicht-Anzeige gezeichnet
+- [x] Bug 3: sprites.js - 5x7-Bitmap-Schrift um fehlende Zeichen (Ziffern, Umlaute, Satzzeichen) erweitert und Width-Calculation gefixt; Startmenü beim Laden aktiviert
