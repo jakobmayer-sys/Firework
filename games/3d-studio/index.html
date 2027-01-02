@@ -12,41 +12,140 @@
       z-index: 1000;
     }
     #toggle-btn:hover { background: #f0f0f0; }
+    #canvas-container {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    #preview-mode {
+      display: none;
+    }
   </style>
 </head>
 <body>
-  <model-viewer
-    id="model-viewer"
-    src="modell.glb"
-    camera-controls
-    auto-rotate
-    style="width:100vw;height:100vh;background:#0f172a;">
-  </model-viewer>
+  <div id="canvas-container">
+    <canvas id="three-canvas"></canvas>
+    <img id="preview-mode" src="preview.png" style="width:100%;height:100%;object-fit:cover;" />
+  </div>
 
   <button id="toggle-btn" aria-label="Toggle between 3D view and preview">📸</button>
 
   <script type="module">
-    import './model-viewer.js';
+    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.165/build/three.module.js';
+    import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.165/examples/jsm/controls/OrbitControls.js';
+    import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.165/examples/jsm/loaders/GLTFLoader.js';
 
-    const viewer = document.getElementById('model-viewer');
     const toggleBtn = document.getElementById('toggle-btn');
-    const previewImg = 'preview.png';
+    const canvasContainer = document.getElementById('canvas-container');
+    const threeCanvas = document.getElementById('three-canvas');
+    const previewMode = document.getElementById('preview-mode');
 
-    // Store original GLB settings
-    const originalSrc = viewer.getAttribute('src');
+    // Flag to track current mode (true = 3D, false = preview image)
+    let is3DMode = true;
 
+    // Initialize Three.js scene
+    const scene = new THREE.Scene();
+
+    // Camera
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(0, -8, 6);
+
+    // Renderer
+    const renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    // OrbitControls for touch-friendly interaction
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.screenSpacePanning = false;
+    controls.minDistance = 3;
+    controls.maxDistance = 20;
+    controls.maxPolarAngle = Math.PI / 2 - 0.1;
+
+    // Studio lighting: AmbientLight + DirectionalLight
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    directionalLight.position.set(5, 5, 10);
+    scene.add(directionalLight);
+
+    // Ground plane
+    const groundGeometry = new THREE.PlaneGeometry(20, 20);
+    const groundMaterial = new THREE.MeshStandardMaterial({ color: 0x222222, side: THREE.DoubleSide });
+    const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = 0;
+    scene.add(ground);
+
+    // Load GLB model
+    const loader = new GLTFLoader();
+    let model;
+    let boundingBox = new THREE.Box3();
+
+    loader.load('modell.glb', (gltf) => {
+      model = gltf.scene;
+
+      // Calculate bounding box
+      boundingBox.setFromObject(model);
+
+      // Center the model on origin
+      const center = boundingBox.getCenter(new THREE.Vector3());
+      model.position.sub(center);
+
+      // Add model to scene
+      scene.add(model);
+
+      // Auto-center camera on bounding box
+      const size = boundingBox.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const fov = 45 * (Math.PI / 180);
+      const distance = Math.abs(maxDim / (2 * Math.sin(fov / 2)));
+
+      // Position camera to frame the model nicely
+      camera.position.set(0, -distance * 1.2, distance * 0.8);
+      controls.target.set(0, 0, 0);
+      controls.update();
+    }, undefined, (error) => {
+      console.error('Error loading GLB:', error);
+    });
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Toggle button functionality
     toggleBtn.addEventListener('click', () => {
-      const currentSrc = viewer.getAttribute('src');
-      if (currentSrc === originalSrc) {
+      if (is3DMode) {
         // Switch to preview image
-        viewer.setAttribute('src', '');
-        viewer.innerHTML = `<img src="${previewImg}" style="width:100%;height:100%;object-fit:cover;">`;
+        is3DMode = false;
+        threeCanvas.style.display = 'none';
+        previewMode.style.display = 'block';
       } else {
-        // Switch back to GLB
-        viewer.innerHTML = '';
-        viewer.setAttribute('src', originalSrc);
+        // Switch back to 3D view
+        is3DMode = true;
+        previewMode.style.display = 'none';
+        threeCanvas.style.display = 'block';
       }
     });
+
+    // Animation loop
+    function animate() {
+      requestAnimationFrame(animate);
+      if (is3DMode && model) {
+        controls.update();
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Mark QA as ready
+    window.__QA_READY = true;
   </script>
 </body>
 </html>

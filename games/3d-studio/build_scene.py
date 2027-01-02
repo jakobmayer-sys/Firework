@@ -61,10 +61,12 @@ def main():
     sun_object.location = (5, 5, 10)
 
     # === Camera ===
+    # Position camera closer to the car to fill 60-70% of the frame
+    # Car is centered at origin, so we place camera on negative Z-axis looking at origin
     camera_data = bpy.data.cameras.new(name="Camera_Data")
     camera_object = bpy.data.objects.new(name="Camera_Object", object_data=camera_data)
     bpy.context.collection.objects.link(camera_object)
-    camera_object.location = (0, -5, 3)
+    camera_object.location = (0, -3.5, 2.2)  # Closer position to fill 60-70% of frame
     camera_object.rotation_euler = (1.1, 0, 0)
     camera_object.data.lens = 35  # realistic lens
     bpy.context.scene.camera = camera_object

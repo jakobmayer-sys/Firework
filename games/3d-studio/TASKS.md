@@ -8,3 +8,9 @@
 
 - [x] **Task 3: Selbstkontrolle & QA-Test**
   Prüfe `preview.png` (visuell und per kurzem Python-Pixelcheck gegen schwarze/einfarbige Bilder) sowie ob `modell.glb` existiert. Korrigiere Fehler bei Bedarf und führe `node /workspaces/Firework/test.js` aus. QA-Test bestanden.
+
+- [ ] Task 4: Blender-Kamera näher an das Auto heranrücken (build_scene.py)
+  Passe in games/3d-studio/build_scene.py die Kamera-Position so an, dass das Auto mindestens 60–70 % des Bildes (preview.png) ausfüllt (z. B. Kamera näher an den Ursprung (0, 0, 0) setzen und auf die Wagenmitte ausrichten). Rendere preview.png und modell.glb über xvfb-run -a blender -b -P build_scene.py neu.
+
+- [ ] Task 5: 3D-Viewer in index.html auf Three.js + OrbitControls umbauen
+  Ersetze <model-viewer> in games/3d-studio/index.html durch eine zuverlässige Three.js-Szene (mit OrbitControls, GLTFLoader, hellem Studio-Licht AmbientLight + DirectionalLight, Bodenplatte und automatischer Kamera-Zentrierung auf die BoundingBox von modell.glb), sodass das 3D-Modell auf dem iPad per Touch gedreht und gezoomt werden kann. Behalte den Umschalt-Button für preview.png bei und prüfe alles mit node /workspaces/Firework/test.js.
