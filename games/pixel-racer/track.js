@@ -93,3 +93,82 @@ window.Track = {
         
         this.drawCenterLine(ctx, startSeg, cameraX, cameraZ, cameraDepth, width, height);
     },
+
+    drawSegment: function(ctx, width, p1, p2, color) {
+        // Draw grass (bottom part of segment)
+        ctx.fillStyle = color.grass;
+        ctx.beginPath();
+        ctx.moveTo(0, p1.y);
+        ctx.lineTo(width, p1.y);
+        ctx.lineTo(width, p2.y);
+        ctx.lineTo(0, p2.y);
+        ctx.fill();
+
+        // Draw road
+        const roadLeft1 = p1.x - p1.w;
+        const roadRight1 = p1.x + p1.w;
+        const roadLeft2 = p2.x - p2.w;
+        const roadRight2 = p2.x + p2.w;
+
+        ctx.fillStyle = color.road;
+        ctx.beginPath();
+        ctx.moveTo(roadLeft1, p1.y);
+        ctx.lineTo(roadRight1, p1.y);
+        ctx.lineTo(roadRight2, p2.y);
+        ctx.lineTo(roadLeft2, p2.y);
+        ctx.fill();
+
+        // Draw curbs (white/red stripes on edges)
+        const curbWidth = Math.max(2, p2.w * 0.05);
+        
+        // Left curb
+        ctx.fillStyle = color.curb;
+        ctx.beginPath();
+        ctx.moveTo(roadLeft1 - curbWidth, p1.y);
+        ctx.lineTo(roadLeft1, p1.y);
+        ctx.lineTo(roadLeft2, p2.y);
+        ctx.lineTo(roadLeft2 - curbWidth, p2.y);
+        ctx.fill();
+
+        // Right curb
+        ctx.beginPath();
+        ctx.moveTo(roadRight1, p1.y);
+        ctx.lineTo(roadRight1 + curbWidth, p1.y);
+        ctx.lineTo(roadRight2 + curbWidth, p2.y);
+        ctx.lineTo(roadRight2, p2.y);
+        ctx.fill();
+    },
+
+    drawCenterLine: function(ctx, startSeg, cameraX, cameraZ, cameraDepth, width, height) {
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([20, 20]);
+
+        for (let n = this.drawDistance - 1; n >= 0; n--) {
+            const segment = this.segments[(startSeg + n) % this.numSegments];
+            const looped = (startSeg + n) >= this.numSegments;
+            const segCameraZ = cameraZ - (looped ? this.numSegments * this.segmentLength : 0);
+
+            const p1 = segment.p1;
+            const p2 = segment.p2;
+
+            if (p2.screen.y < height && p1.screen.y > 0) {
+                ctx.beginPath();
+                ctx.moveTo(p1.screen.x, p1.screen.y);
+                ctx.lineTo(p2.screen.x, p2.screen.y);
+                ctx.stroke();
+            }
+        }
+        ctx.setLineDash([]);
+    },
+
+    getSkyColor: function() {
+        const skyColors = {
+            day: '#60a5fa',
+            dusk: '#f97316',
+            night: '#0f172a',
+            dawn: '#fda4af'
+        };
+        return skyColors[this.timeOfDay] || skyColors.day;
+    }
+};

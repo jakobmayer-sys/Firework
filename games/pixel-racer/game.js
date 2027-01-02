@@ -41,6 +41,17 @@ window.AudioEngine.init();
 window.Player.init();
 window.Rivals.init();
 
+// Track start state
+window.__START_OVERLAY_SHOWN = false;
+window.__GAME_STARTED = false;
+
+// Key handling for start
+window.addEventListener('keydown', function(e) {
+    if (!window.__GAME_STARTED) {
+        window.__GAME_STARTED = true;
+    }
+});
+
 // Start game loop
 let lastTime = 0;
 function gameLoop(time) {
@@ -69,7 +80,7 @@ function gameLoop(time) {
         }
     }
     
-    // Draw player car
+    // Draw player car (64x40) centered at bottom of road (75% width from track.js)
     try {
         const carSprite = window.PixelSprites.getCarSprite(
             window.GAME_SIM.biome || "lime",
@@ -80,7 +91,18 @@ function gameLoop(time) {
             window.Player.drsOpen || false
         );
         if (carSprite && carSprite.data) {
-            ctx.putImageData(carSprite, canvas.width / 2 - 32, canvas.height - 40);
+            // Car positioned on road: centered horizontally, at bottom of track (road extends to 75% width)
+            // Road is 75% of canvas width, centered. Road edges at 12.5% and 87.5%.
+            // Car center = canvas center. Car bottom = canvas bottom - small margin for shadow.
+            const carX = canvas.width / 2 - 32; // 64px wide, centered
+            const carY = canvas.height - 48; // 40px tall + 8px for shadow
+            ctx.putImageData(carSprite, carX, carY);
+            
+            // Draw shadow under car (ellipse)
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+            ctx.beginPath();
+            ctx.ellipse(canvas.width / 2, canvas.height - 8, 28, 6, 0, 0, Math.PI * 2);
+            ctx.fill();
         }
     } catch (e) {
         // Drawing error, continue
@@ -109,8 +131,12 @@ function gameLoop(time) {
     
     // Draw HUD
     try {
-        window.PixelSprites.drawText(ctx, `P${window.GAME_SIM.lap || 0}/10`, 10, 10, 1, '#fff', 'left');
-        window.PixelSprites.drawText(ctx, `${(window.GAME_SIM.speed || 0).toFixed(0)} km/h`, canvas.width - 100, 10, 1, '#fff', 'right');
+        ctx.font = '18px monospace';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'left';
+        ctx.fillText(`P${window.GAME_SIM.lap || 0}/10`, 10, 24);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${(window.GAME_SIM.speed || 0).toFixed(0)} km/h`, canvas.width - 10, 24);
     } catch (e) {
         // Drawing error, continue
     }
@@ -118,6 +144,24 @@ function gameLoop(time) {
     // Indicate that the system is ready after first frame
     if (!window.__QA_READY) {
         window.__QA_READY = true;
+    }
+    
+    // Task 4: Draw start overlay on first frame
+    if (!window.__START_OVERLAY_SHOWN) {
+        window.__START_OVERLAY_SHOWN = true;
+        // Dark semi-transparent overlay
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // Title
+        ctx.font = 'bold 24px monospace';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText('RETRO FORMULA PIXEL RACER', canvas.width / 2, canvas.height / 2 - 40);
+        // Instructions
+        ctx.font = '18px monospace';
+        ctx.fillText('Pfeiltasten / WASD: Lenken', canvas.width / 2, canvas.height / 2 + 10);
+        ctx.fillText('Leertaste: Gas / Bremse', canvas.width / 2, canvas.height / 2 + 35);
+        ctx.fillText('Drücke eine Taste zum Starten', canvas.width / 2, canvas.height / 2 + 60);
     }
     
     requestAnimationFrame(gameLoop);

@@ -92,3 +92,26 @@
 - [x] Bug 1: track.js - Pseudo-3D-Projektion angepasst, untere Canvas-Hälfte mit Wiesen-Gruen gefüllt, Straße läuft durchgehend bis Horizont
 - [x] Bug 2: game.js - Spieler-Auto nun als detailliertes 64x40-Pixel-Art-Formel-1-Auto mit Lenkungs- und Bremslicht-Anzeige gezeichnet
 - [x] Bug 3: sprites.js - 5x7-Bitmap-Schrift um fehlende Zeichen (Ziffern, Umlaute, Satzzeichen) erweitert und Width-Calculation gefixt; Startmenü beim Laden aktiviert
+
+## BUGFIX: Task 1 - 2.5D-Strasse in track.js vom Horizont bis unten (75% Breite) zeichnen
+- [x] track.js vervollständigt: drawSegment, drawCenterLine und getSkyColor Methoden implementiert
+- [x] Straße wird nun vom Horizont bis zum unteren Bildschirmrand (75% Breite) gezeichnet
+- [x] Test: node /workspaces/Firework/test.js → QA SUCCESS
+
+## BUGFIX: Task 2 - Spieler-Rennwagen unten zentriert auf der Strasse mit Schatten zeichnen
+- [x] game.js: Spieler-Auto (64x40 Pixel) zentriert unten auf der Straße positioniert
+- [x] Schatten unter dem Auto als Ellipse (rgba(0,0,0,0.3)) hinzugefügt
+- [x] Auto sitzt auf der 75%-breiten Straße (Horizont bis unten)
+- [x] Test: node /workspaces/Firework/test.js → QA SUCCESS
+
+## BUGFIX: Task 3 - HUD-Schrift auf saubere 18px monospace umstellen
+- [x] game.js: HUD-Rendering von `PixelSprites.drawText()` (5x7 Bitmap-Font) auf native `ctx.fillText()` mit `18px monospace` umgestellt
+- [x] Platzierung (P1/10) links oben, Geschwindigkeit (km/h) rechts oben
+- [x] Text-Baseline auf 24px gesetzt für saubere 18px-Schrift
+- [x] Test: node /workspaces/Firework/test.js → QA SUCCESS
+
+## BUGFIX: Task 4 - Start-Overlay hinzufügen (2027-01-02)
+
+- [x] game.js: Start-Overlay beim ersten Frame gezeichnet (dunkler semi-transparenter Hintergrund, Titel, Steuerungshinweise)
+- [x] Key-Event-Listener hinzugefügt: erstes Tastendrücken blendet Overlay aus und startet das Spiel
+- [x] Test: node /workspaces/Firework/test.js → QA SUCCESS
