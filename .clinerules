@@ -2,3 +2,12 @@
 - Arbeite nur im aktiven Projektordner.
 - Teste mit: node /workspaces/Firework/test.js
 - Protokolliere kurz in PROGRESS.md.
+
+## Blender & 3D Task Rules (verbindlich)
+1. Headless-Linux-Ausführung: Führe Blender-Skripte immer über xvfb-run -a blender -b -P <skript.py> aus. Falls blender oder xvfb-run fehlt, installiere beides zuerst über sudo apt update && sudo apt install -y blender xvfb.
+2. Render-Engine: Verwende NIEMALS CYCLES. Setze die Render-Engine in Python immer dynamisch: 'BLENDER_EEVEE_NEXT' if 'BLENDER_EEVEE_NEXT' in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE'.
+3. Spieltaugliche GLB-Exporte:
+   • Platziere das Objekt so, dass der tiefste Punkt (z. B. Reifen/Füße) exakt auf z = 0 steht und das Objekt auf x = 0, y = 0 zentriert ist.
+   • Benenne bewegliche Einzelteile sauber (z. B. Wheel_FL, Wheel_FR, Wheel_RL, Wheel_RR).
+   • Exportiere mit bpy.ops.export_scene.gltf(filepath=..., export_format='GLB', export_lights=False, export_cameras=False).
+4. Selbstkontrolle: Prüfe nach jedem Render-Lauf preview.png (visuell und per kurzem Python-Check, dass das Bild nicht schwarz/einfarbig ist) sowie ob die .glb-Datei existiert. Korrigiere schwebende Teile, falsche Proportionen oder Abschneidungen in maximal 3 Iterationen.
