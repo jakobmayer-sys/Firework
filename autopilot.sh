@@ -52,7 +52,7 @@ while grep -qF -- "- [ ]" "$PROJ_DIR/TASKS.md"; do
   echo "=== Starte Cline (Timeout 600s)... ==="
 
   set +e
-  timeout 600s cline -y "Lies TASKS.md und .clinerules im aktuellen Ordner ($PROJ_DIR), arbeite den ersten offenen Punkt (- [ ]) ab, teste mit node $ROOT_DIR/test.js, hake ihn in TAWKS.md als (- [x]) ab und protokolliere kurz in PROGRESS.md." < /dev/null
+  timeout 600s cline -y "Lies TASKS.md und .clinerules im aktuellen Ordner ($PROJ_DIR), arbeite den ersten offenen Punkt (- [ ]) ab, teste mit node $ROOT_DIR/test.js, hake ihn in TASKS.md als (- [x]) ab und protokolliere kurz in PROGRESS.md." < /dev/null
   cline_exit=$?
   
 
